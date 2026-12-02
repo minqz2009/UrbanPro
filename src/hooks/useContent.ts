@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react';
+import { DEFAULT_HANDYMAN } from '../handymanContent';
+import type { HandymanContent } from '../handymanContent';
+import { isLocalAdmin, loadLocalContent } from '../services/localAdmin';
 
 export interface SiteSettings {
   phone1: string;
@@ -123,18 +126,19 @@ export interface SiteContent {
   plumbing: PlumbingContent;
   electrical: ElectricalContent;
   building: BuildingContent;
+  handyman: HandymanContent;
   team: TeamMember[];
   buildingProjects: BuildingProject[];
   buildingCategories: string[];
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  phone1: '+61412242997',
+  phone1: '+61434178808',
   phone1Name: 'John',
   phone2: '+61426051275',
   phone2Name: 'Leo',
-  email: 'service@urbanproplumbing.com.au',
-  abn: '48 694 251 888',
+  email: 'admin@urbanprogroup.com.au',
+  abn: '79 697 008 889',
   licence: '280492C',
 };
 
@@ -188,7 +192,7 @@ const DEFAULT_MAPS_URL = 'https://www.google.com/maps/place/UrbanPro+Plumbing+Sy
 const DEFAULT: SiteContent = {
   settings: DEFAULT_SETTINGS,
   home: {
-    heroSubtitle: "Sydney's all-in-one property specialists — architecture, plumbing & electrical under one uncompromising standard.",
+    heroSubtitle: "Building, plumbing, electrical and handyman services in Sydney and Melbourne. Our handyman team serves Greater Sydney.",
     servicesHeading: 'Our Capabilities',
   },
   about: {
@@ -253,6 +257,7 @@ const DEFAULT: SiteContent = {
     contactHeading: 'Ready to Build?',
     contactSubtitle: "Transform your vision into reality with Sydney's most trusted architects and builders.",
   },
+  handyman: DEFAULT_HANDYMAN,
   team: [],
   buildingProjects: [],
   buildingCategories: ['New Builds', 'Renovations', 'Small Projects'],
@@ -339,6 +344,13 @@ export function merge(data: Partial<SiteContent>): SiteContent {
       heroLine2: data.building?.heroLine2 ?? DEFAULT.building.heroLine2,
       heroSubtitle: data.building?.heroSubtitle ?? DEFAULT.building.heroSubtitle,
     },
+    handyman: {
+      ...DEFAULT_HANDYMAN,
+      ...data.handyman,
+      phone: data.handyman?.phone?.trim() || DEFAULT_HANDYMAN.phone,
+      email: data.handyman?.email?.trim() || settings.email,
+      services: withDefaults(data.handyman?.services, DEFAULT_HANDYMAN.services),
+    },
     team: data.team ?? DEFAULT.team,
     buildingProjects: (data.buildingProjects ?? DEFAULT.buildingProjects).map(p => ({
       ...p,
@@ -361,11 +373,12 @@ export function useContent() {
       setLoading(false);
       return;
     }
-    fetch('/data/content.json')
+    (isLocalAdmin() ? loadLocalContent().catch(() => null) : Promise.resolve(null))
+      .then(local => local ?? fetch('/data/content.json', { cache: 'no-cache' })
       .then(r => {
         if (!r.ok) throw new Error('not found');
         return r.json();
-      })
+      }))
       .then((data: Partial<SiteContent>) => {
         const merged = merge(data);
         _cache = merged;
