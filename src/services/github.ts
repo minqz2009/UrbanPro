@@ -1,9 +1,12 @@
+import { isLocalAdmin } from './localAdmin';
+
 const REPO_OWNER = 'minqz2009';
 const REPO_NAME = 'UrbanPro';
 const BRANCH = 'main';
 const API = 'https://api.github.com';
 
 function headers(token: string) {
+  if (isLocalAdmin()) throw new Error('GitHub access is disabled in local Admin.');
   return {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github.v3+json',
