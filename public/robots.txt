@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://urbanproplumbing.com.au/sitemap.xml
+Sitemap: https://urbanprogroup.com.au/sitemap.xml
