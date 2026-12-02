@@ -244,6 +244,30 @@ console.log('\n=== 17. Command Center merge fallback (functional) ===');
   assert(merged3.liveLabel === 'A' && merged3.title === 'B' && merged3.subtitle === 'C', 'Full override replaces all fields');
 }
 
+console.log('\n=== Handyman page, editor, and static entry ===');
+const handymanTsx = readFileSync(join(root, 'src/pages/Handyman.tsx'), 'utf-8');
+const handymanEntry = readFileSync(join(root, 'handyman/index.html'), 'utf-8');
+const viteConfig = readFileSync(join(root, 'vite.config.ts'), 'utf-8');
+const homepage = readFileSync(join(root, 'src/pages/Home.tsx'), 'utf-8');
+const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf-8');
+assert(Array.isArray(content.handyman.services), 'handyman services are configurable');
+assert(Array.isArray(content.handyman.projects), 'handyman projects are configurable');
+for (const field of ['heroHeading', 'heroImage', 'phone', 'email', 'seoTitle', 'seoDescription', 'canonical', 'socialImage']) {
+  assert(typeof content.handyman[field] === 'string', `handyman.${field} is a string`);
+}
+assert(adminTsx.includes("id: 'handyman'") && adminTsx.includes('<HandymanEditor'), 'Admin has a dedicated Handyman editor');
+assert(adminTsx.includes("tabs.add('handyman')"), 'Handyman edits enable the Admin save button');
+assert(adminTsx.indexOf('await saveLocalContent(updated)') < adminTsx.indexOf('await batchCommit(token'),
+  'local draft branch precedes the remote save flow');
+assert(githubTs.includes('if (isLocalAdmin()) throw'), 'GitHub requests are independently blocked in local Admin');
+assert(appTsx.includes('href={HANDYMAN_PATH}') && homepage.includes('href={HANDYMAN_PATH}'),
+  'Group navigation and card use a direct Handyman URL');
+assert(handymanTsx.includes('fetch(quoteEndpoint') && handymanTsx.includes('Submit quote request'), 'quote form submits directly to the configured receiver');
+assert(handymanEntry.includes('<!--handyman-content-->') && viteConfig.includes('renderToString(createElement(HandymanPage'),
+  'Handyman is rendered to HTML during the build');
+assert(viteConfig.includes("handyman: 'handyman/index.html'"), 'Pages artifact has a distinct Handyman HTML entry');
+assert(sitemap.includes('<loc>https://urbanprogroup.com.au/handyman/</loc>'), 'the sitemap includes the direct Handyman URL');
+
 // =======================================================================
 console.log(`\n${'='.repeat(60)}`);
 console.log(`Total: ${total} | Passed: ${total - failures} | Failed: ${failures}`);

@@ -172,7 +172,7 @@ assert(Array.isArray(projects) && projects.length >= 1, 'buildingProjects has at
 assert(Array.isArray(content.buildingCategories) && content.buildingCategories.length >= 1, 'buildingCategories exists with at least 1 entry');
 // Each project's category should be in the buildingCategories list
 assert(projects.every(p => content.buildingCategories.includes(p.category)), 'all project categories are valid');
-assert(projects.every(p => p.id && p.title && p.location), 'all projects have id, title, location');
+assert(projects.every(p => [p.id, p.title, p.location].every(value => typeof value === 'string')), 'all projects have string id, title and location fields');
 assert(projects.every(p => Array.isArray(p.photos)), 'all projects have photos array');
 
 // Character limits
