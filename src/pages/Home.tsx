@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Hammer, Droplets, Zap, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useContent } from '../hooks/useContent';
+import { HANDYMAN_PATH, handymanImage } from '../handymanContent';
 
 const Home = () => {
   const { content } = useContent();
@@ -94,31 +95,39 @@ const Home = () => {
       link: "/electrical",
       color: "var(--color-electrical)",
       image: "images/electrical-card.jpg"
+    },
+    {
+      title: content.handyman.name,
+      description: content.handyman.homeDescription,
+      icon: <Hammer size={40} style={{ color: 'var(--color-handyman)' }} />,
+      link: HANDYMAN_PATH,
+      color: 'var(--color-handyman)',
+      image: handymanImage(content.handyman.heroImage),
     }
   ];
 
   return (
     <>
     <Helmet>
-      <title>UrbanPro Sydney | Plumber, Electrician & Building Renovations</title>
-      <meta name="description" content="UrbanPro — Sydney's trusted plumber, electrician and builder. 24/7 emergency service, no call-out fee, no fix no pay guarantee. Serving Bondi, Surry Hills, Parramatta, North Shore and all of Greater Sydney." />
-      <link rel="canonical" href="https://urbanproplumbing.com.au/" />
-      <meta property="og:title" content="UrbanPro Sydney | Plumber, Electrician & Building Renovations" />
-      <meta property="og:description" content="Sydney's trusted trade specialists. 24/7 emergency service across Greater Sydney." />
-      <meta property="og:url" content="https://urbanproplumbing.com.au/" />
-      <meta property="og:image" content="https://urbanproplumbing.com.au/images/hero-bg.jpg" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <title>UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman</title>
+      <meta name="description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
+      <link rel="canonical" href="https://urbanprogroup.com.au/" />
+      <meta property="og:title" content="UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman" />
+      <meta property="og:description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
+      <meta property="og:url" content="https://urbanprogroup.com.au/" />
+      <meta property="og:image" content="https://urbanprogroup.com.au/images/home-hero.jpg" />
       <meta property="og:locale" content="en_AU" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="UrbanPro Sydney | Plumber, Electrician & Building Renovations" />
-      <meta name="twitter:description" content="Sydney's trusted trade specialists. 24/7 emergency service across Greater Sydney." />
-      <meta name="twitter:image" content="https://urbanproplumbing.com.au/images/hero-bg.jpg" />
+      <meta name="twitter:title" content="UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman" />
+      <meta name="twitter:description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
+      <meta name="twitter:image" content="https://urbanprogroup.com.au/images/home-hero.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "UrbanPro",
-        "image": "https://urbanproplumbing.com.au/images/hero-bg.jpg",
+        "@id": "https://urbanprogroup.com.au/#organization",
+        "url": "https://urbanprogroup.com.au/",
+        "name": "UrbanPro Group",
+        "image": "https://urbanprogroup.com.au/images/home-hero.jpg",
         "telephone": content.settings.phone1,
         "email": content.settings.email,
         "address": {"@type": "PostalAddress", "addressLocality": "Sydney", "addressRegion": "NSW", "addressCountry": "AU"},
@@ -128,7 +137,8 @@ const Home = () => {
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Trade Services", "itemListElement": [
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emergency Plumbing Sydney"}, "description": "24/7 plumber Sydney — blocked drains, hot water, burst pipes"},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Electrical Services Sydney"}, "description": "Licensed electrician Sydney — switchboard upgrades, rewiring, fault finding"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Building Renovations Sydney"}, "description": "Sydney builder — new builds, renovations, extensions, heritage restoration"}
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Building Renovations Sydney"}, "description": "Sydney builder — new builds, renovations, extensions, heritage restoration"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sydney Handyman and Property Maintenance", "url": "https://urbanprogroup.com.au/handyman/"}}
         ]}
       })}</script>
     </Helmet>
@@ -185,11 +195,27 @@ const Home = () => {
           {/* Hero content */}
           <motion.div style={{ y: textY, opacity: textOpacity, position: 'relative', zIndex: 3, textAlign: 'center', padding: '0 1rem' }}>
             <motion.div variants={itemVariants}>
-              <h1 style={{ fontSize: 'var(--font-size-h1)', marginBottom: '1.5rem', letterSpacing: '-0.04em', color: 'white', fontWeight: 800, lineHeight: 1.05 }}>
-                <Link to="/building-reno" style={{ color: 'inherit', textDecoration: 'none', cursor: 'pointer' }}>Build.</Link>{' '}
-                <Link to="/plumbing" style={{ color: 'var(--color-plumbing)', textDecoration: 'none', cursor: 'pointer' }}>Plumb.</Link><br/>
-                <Link to="/electrical" style={{ color: 'var(--color-electrical)', textDecoration: 'none', cursor: 'pointer' }}>Power.</Link>
+              <h1 className="group-hero-heading">
+                <span>
+                  <Link to="/building-reno">Build.</Link>
+                  <Link to="/plumbing" style={{ color: '#3c93ff' }}>Plumb.</Link>
+                </span>
+                <span>
+                  <Link to="/electrical" style={{ color: 'var(--color-electrical)' }}>Power.</Link>
+                  <a href={HANDYMAN_PATH} aria-label="Maintain with UrbanPro Handyman" style={{ color: 'var(--color-handyman)' }}>Maintain.</a>
+                </span>
               </h1>
+              <style>{`
+                .group-hero-heading {
+                  display: grid; gap: .06em; margin-bottom: 1.5rem;
+                  color: white; font-size: clamp(2.1rem, 9vw, 5.5rem); letter-spacing: -.045em;
+                }
+                .group-hero-heading span { display: flex; justify-content: center; gap: .24em; }
+                .group-hero-heading a:hover { text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .12em; }
+                @media (max-height: 600px) and (orientation: landscape) {
+                  .group-hero-heading { font-size: clamp(2rem, 8vh, 4rem); }
+                }
+              `}</style>
             </motion.div>
             <motion.div variants={itemVariants}>
               <p style={{ fontSize: 'var(--font-size-body)', color: 'rgba(255,255,255,0.85)', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.7, fontWeight: 400 }}>
@@ -298,44 +324,49 @@ const Home = () => {
               <ChevronRight size={22} color="rgba(255,255,255,0.8)" />
             </div>
           <motion.div className="services-container" ref={scrollContainerRef} style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', y: servicesCardsY }}>
-            {services.map((service, index) => (
-              <motion.div
+            {services.map((service, index) => {
+              const isHandyman = service.link === HANDYMAN_PATH;
+              const linkStyle = { display: 'block', height: '100%', textDecoration: 'none' };
+              const card = (
+                <div style={{
+                  height: '100%',
+                  backgroundColor: 'var(--color-surface)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  position: 'relative'
+                }}
+                className="service-card"
+                >
+                  <div className="service-img-container" style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+                    <div style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-bg)', opacity: 0.4, zIndex: 1, transition: 'opacity 0.8s ease' }} className="service-overlay" />
+                    <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 1.8s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-img" />
+                  </div>
+                  <div className="service-content" style={{ padding: '1.75rem 2rem', flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
+                    <div className="service-icon-box" style={{ marginBottom: '1.25rem', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '58px', height: '58px', backgroundColor: 'var(--color-surface)', marginTop: '-46px', position: 'relative', zIndex: 2 }}>
+                      {service.icon}
+                    </div>
+                    <h3 className="service-title" style={{ fontSize: 'var(--font-size-h3)', marginBottom: '0.75rem', color: 'var(--color-text)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{service.title}</h3>
+                    <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.75rem', flex: 1, fontSize: 'var(--font-size-sm)', lineHeight: 1.7 }}>
+                      {service.description}
+                    </p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: service.color, fontWeight: 700, marginTop: 'auto', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      Learn More <ArrowRight size={20} style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-arrow" />
+                    </div>
+                  </div>
+                </div>
+              );
+              return <motion.div
                 key={service.title}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, margin: "-50px", amount: 0.2 }}
                 transition={{ duration: 1, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                style={{ flex: '1 1 300px', maxWidth: '100%' }}
+                style={{ flex: '1 1 40%', maxWidth: '100%' }}
                 className="service-card-wrapper"
               >
-                <Link to={service.link} style={{ display: 'block', height: '100%', textDecoration: 'none' }}>
-                  <div style={{ 
-                    height: '100%', 
-                    backgroundColor: 'var(--color-surface)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    position: 'relative'
-                  }}
-                  className="service-card"
-                  >
-                    <div className="service-img-container" style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
-                      <div style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-bg)', opacity: 0.4, zIndex: 1, transition: 'opacity 0.8s ease' }} className="service-overlay" />
-                      <img src={service.image} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 1.8s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-img" />
-                    </div>
-                    <div className="service-content" style={{ padding: '1.75rem 2rem', flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
-                      <div className="service-icon-box" style={{ marginBottom: '1.25rem', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '58px', height: '58px', backgroundColor: 'var(--color-surface)', marginTop: '-46px', position: 'relative', zIndex: 2 }}>
-                        {service.icon}
-                      </div>
-                      <h3 className="service-title" style={{ fontSize: 'var(--font-size-h3)', marginBottom: '0.75rem', color: 'var(--color-text)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{service.title}</h3>
-                      <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.75rem', flex: 1, fontSize: 'var(--font-size-sm)', lineHeight: 1.7 }}>
-                        {service.description}
-                      </p>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: service.color, fontWeight: 700, marginTop: 'auto', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                        Learn More <ArrowRight size={20} style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-arrow" />
-                      </div>
-                    </div>
-                  </div>
-                </Link>
+                {isHandyman
+                  ? <a href={HANDYMAN_PATH} style={linkStyle}>{card}</a>
+                  : <Link to={service.link} style={linkStyle}>{card}</Link>}
                 <style>{`
                   .service-card:hover .service-img {
                     transform: scale(1.08);
@@ -347,8 +378,8 @@ const Home = () => {
                     transform: translateX(10px);
                   }
                 `}</style>
-              </motion.div>
-            ))}
+              </motion.div>;
+            })}
           </motion.div>
           </div>
         </div>

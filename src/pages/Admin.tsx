@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Plus, Trash2, Upload, LogOut, Save, Eye, EyeOff, ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
 import {
   verifyToken,
@@ -13,6 +13,8 @@ import type { DeployPhase } from '../services/github';
 import { bustContentCache, merge } from '../hooks/useContent';
 import type { SiteContent, TeamMember, BuildingProject, ConfigItem, ReviewItem } from '../hooks/useContent';
 import { ICON_NAMES, Icon } from '../icons';
+import type { HandymanContent, HandymanProject } from '../handymanContent';
+import { isLocalAdmin, loadLocalContent, saveLocalContent } from '../services/localAdmin';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -31,7 +33,7 @@ function validatePhoto(file: File): string | null {
   return null;
 }
 
-type NavTab = 'settings' | 'home' | 'plumbing' | 'electrical' | 'about' | 'building';
+type NavTab = 'settings' | 'home' | 'plumbing' | 'electrical' | 'about' | 'building' | 'handyman';
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
 
@@ -639,7 +641,7 @@ function SettingsEditor({ content, onChange, dirtySections, dirtyFields }: { con
       <SectionHeading dirty={ds('Business Details')}>Business Details</SectionHeading>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
         <Field label="ABN" dirty={df('abn')}>
-          <input style={S.input} value={s.abn} onChange={e => set('abn', e.target.value)} placeholder="48 694 251 888" />
+          <input style={S.input} value={s.abn} onChange={e => set('abn', e.target.value)} placeholder="79 697 008 889" />
         </Field>
         <Field label="Contractor Licence No." dirty={df('licence')}>
           <input style={S.input} value={s.licence} onChange={e => set('licence', e.target.value)} placeholder="280492C" />
@@ -788,6 +790,105 @@ function ElectricalEditor({ content, onChange, onPhotoQueued, photoPreviews, onC
 }
 
 // ─── Building Hero Editor ─────────────────────────────────────────────────────
+
+const HANDYMAN_FIELDS = [
+  { label: 'Page and home card', fields: [
+    ['name', 'Business name'], ['heroHeading', 'Hero heading'], ['heroSlogan', 'Hero slogan'], ['heroSubtitle', 'Hero description'],
+    ['teamNote', 'Company and follow-up note'], ['homeDescription', 'Group home card description'], ['servicesHeading', 'Services heading'],
+    ['projectsHeading', 'Projects heading'], ['projectsIntro', 'Projects introduction'], ['quoteLabel', 'Quote button label'],
+  ] },
+  { label: 'Contact', fields: [
+    ['contactHeading', 'Contact heading'], ['contactSubtitle', 'Contact description'],
+    ['areaServed', 'Service area'], ['phone', 'Phone'], ['email', 'Email'],
+  ] },
+  { label: 'SEO', fields: [
+    ['seoTitle', 'Page title'], ['seoDescription', 'Meta and Open Graph description'],
+    ['canonical', 'Canonical URL'],
+  ] },
+] as const;
+
+const HANDYMAN_IMAGE_FIELDS = [
+  ['heroImage', 'handyman-hero', 'Hero and home card image'],
+  ['socialImage', 'handyman-social', 'Open Graph image (optional)'],
+] as const;
+
+function HandymanEditor({ content, onChange, onPhotoQueued, photoPreviews, onClearPending, dirtySections, dirtyFields }: {
+  content: SiteContent; onChange: (content: SiteContent) => void;
+  onPhotoQueued: (id: string, file: File, preview: string) => void;
+  photoPreviews: Record<string, string>; onClearPending: (id: string) => void;
+  dirtySections?: Set<string>; dirtyFields?: Set<string>;
+}) {
+  const [photoError, setPhotoError] = useState<Record<string, string>>({});
+  const page = content.handyman;
+  const setField = <K extends keyof HandymanContent>(field: K, value: HandymanContent[K]) =>
+    onChange({ ...content, handyman: { ...page, [field]: value } });
+  const ds = (name: string) => dirtySections?.has(name);
+  const df = (name: string) => dirtyFields?.has(name);
+
+  function photo(id: string, label: string, src: string, update: (value: string) => void, field = id) {
+    return <Field key={id} label={label} dirty={df(field)}>
+      <PhotoUploader currentSrc={src} previewDataUrl={photoPreviews[id] || null}
+        label={`Upload ${label.toLowerCase()}`}
+        onFileSelected={(file, preview) => {
+          setPhotoError(previous => ({ ...previous, [id]: '' }));
+          onPhotoQueued(id, file, preview);
+        }}
+        onError={message => setPhotoError(previous => ({ ...previous, [id]: message }))} />
+      {photoError[id] && <p role="alert" style={{ color: '#f87171' }}>{photoError[id]}</p>}
+      <input aria-label={`${label} URL`} style={S.input} value={src} placeholder="Image URL or site image path"
+        onChange={event => { onClearPending(id); update(event.target.value); }} />
+    </Field>;
+  }
+
+  const updateProject = (id: string, field: keyof HandymanProject, value: string) =>
+    setField('projects', page.projects.map(project => project.id === id ? { ...project, [field]: value } : project));
+
+  return <>
+    {HANDYMAN_FIELDS.map(group => <section key={group.label} style={S.card}>
+      <SectionHeading dirty={ds(group.label)}>{group.label}</SectionHeading>
+      {group.fields.map(([field, label]) => <Field key={field} label={label} dirty={df(field)}>
+        <input aria-label={label} style={S.input} value={page[field]}
+          onChange={event => setField(field, event.target.value)} />
+      </Field>)}
+    </section>)}
+    <section style={S.card}>
+      <SectionHeading dirty={ds('Images')}>Images</SectionHeading>
+      {HANDYMAN_IMAGE_FIELDS.map(([field, id, label]) =>
+        photo(id, label, page[field], value => setField(field, value), field))}
+    </section>
+    <ConfigItemListEditor items={page.services} onChange={value => setField('services', value)}
+      label="Service Categories" addLabel="Add Service" titleMax={75} subtitleMax={220} sectionDirty={ds('Service Categories')} />
+    <section style={{ ...S.card, marginTop: '2.5rem' }}>
+      <SectionHeading dirty={ds('Projects')}>Projects</SectionHeading>
+      {page.projects.map(project => <div key={project.id} style={S.card}>
+        <Field label="Project title" dirty={df('projects')}>
+          <input aria-label="Project title" style={S.input} value={project.title}
+            onChange={event => updateProject(project.id, 'title', event.target.value)} />
+        </Field>
+        <Field label="Project category" dirty={df('projects')}>
+          <input aria-label="Project category" style={S.input} value={project.category ?? ''}
+            onChange={event => updateProject(project.id, 'category', event.target.value)} />
+        </Field>
+        <Field label="Project description" dirty={df('projects')}>
+          <textarea aria-label="Project description" style={S.textarea} value={project.description}
+            onChange={event => updateProject(project.id, 'description', event.target.value)} />
+        </Field>
+        {photo(project.id, 'Project image', project.image, value => updateProject(project.id, 'image', value), 'projects')}
+        <Field label="Image alt text" dirty={df('projects')}>
+          <input aria-label="Image alt text" style={S.input} value={project.imageAlt}
+            onChange={event => updateProject(project.id, 'imageAlt', event.target.value)} />
+        </Field>
+        <button type="button" style={S.btnDanger} onClick={() => {
+          onClearPending(project.id);
+          setField('projects', page.projects.filter(item => item.id !== project.id));
+        }}><Trash2 size={14} /> Remove project</button>
+      </div>)}
+      <button type="button" style={S.btnGhost} onClick={() => setField('projects', [
+        ...page.projects, { id: `handyman-project-${crypto.randomUUID()}`, title: '', description: '', image: '', imageAlt: '' },
+      ])}><Plus size={16} /> Add project</button>
+    </section>
+  </>;
+}
 
 function BuildingHeroEditor({ content, onChange, dirtySections, dirtyFields }: { content: SiteContent; onChange: (c: SiteContent) => void; dirtySections?: Set<string>; dirtyFields?: Set<string> }) {
   const b = content.building;
@@ -1066,11 +1167,13 @@ const NAV_TABS: { id: NavTab; label: string }[] = [
   { id: 'plumbing', label: 'Plumbing' },
   { id: 'electrical', label: 'Electrical' },
   { id: 'about', label: 'About' },
+  { id: 'handyman', label: 'Handyman' },
 ];
 
 export default function Admin() {
-  const [token, setToken] = useState(loadToken);
-  const [authed, setAuthed] = useState(!!loadToken());
+  const local = isLocalAdmin();
+  const [token, setToken] = useState(() => local ? '' : loadToken());
+  const [authed, setAuthed] = useState(() => local || !!loadToken());
   const [content, setContent] = useState<SiteContent | null>(null);
   const [activeTab, setActiveTab] = useState<NavTab>('settings');
   const [pendingPhotos, setPendingPhotos] = useState<Record<string, File>>({});
@@ -1087,27 +1190,38 @@ export default function Admin() {
   const headShaRef = useRef('');
   const saveMsgTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    const saved = loadToken();
-    if (saved && !content) loadContent(saved);
-  }, []);
-
-  const loadContent = async (tok: string) => {
+  const loadContent = useCallback(async (tok: string) => {
     setLoadError('');
     try {
-      const headSha = await getHeadSha(tok);
-      const file = await getFile(tok, CONTENT_PATH, headSha);
-      const merged = merge(JSON.parse(file.content));
-      headShaRef.current = headSha;
-      setContent(merged);
+      let merged: SiteContent;
+      if (local) {
+        const draft = await loadLocalContent();
+        if (draft) {
+          merged = merge(draft);
+        } else {
+          const response = await fetch('/data/content.json', { cache: 'no-cache' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          merged = merge(await response.json());
+        }
+      } else {
+        const headSha = await getHeadSha(tok);
+        const file = await getFile(tok, CONTENT_PATH, headSha);
+        merged = merge(JSON.parse(file.content));
+        headShaRef.current = headSha;
+      }
       snapshotRef.current = JSON.stringify(merged);
-      sessionStorage.setItem('urbanpro_snapshot', snapshotRef.current);
-    } catch (e: any) {
+      setContent(merged);
+      if (!local) sessionStorage.setItem('urbanpro_snapshot', snapshotRef.current);
+    } catch (e) {
       setLoadError('Could not load site content: ' + (e instanceof Error ? e.message : String(e)));
     }
-  };
+  }, [local]);
 
-  const handleLogin = async (tok: string) => { setToken(tok); setAuthed(true); await loadContent(tok); };
+  useEffect(() => {
+    if (local || token) void loadContent(token);
+  }, [loadContent, local, token]);
+
+  const handleLogin = (tok: string) => { setToken(tok); setAuthed(true); };
   const handleLogout = () => { clearToken(); sessionStorage.removeItem('urbanpro_snapshot'); setToken(''); setAuthed(false); setContent(null); };
   const queuePhoto = (id: string, file: File, preview: string) => { setPendingPhotos(p => ({ ...p, [id]: file })); setPhotoPreviews(p => ({ ...p, [id]: preview })); };
   const queueGallery = (key: string, file: File, preview: string) => { setPendingGallery(g => ({ ...g, [key]: file })); setPhotoPreviews(p => ({ ...p, [key]: preview })); };
@@ -1254,6 +1368,30 @@ export default function Admin() {
       }
     }
 
+    const handymanGroups: { label: string; fields: readonly (readonly [string, string])[] }[] = [...HANDYMAN_FIELDS,
+      { label: 'Images', fields: HANDYMAN_IMAGE_FIELDS.map(([field, id]) => [field, id]) },
+      { label: 'Service Categories', fields: [['services', '']] },
+      { label: 'Projects', fields: [['projects', '']] },
+    ];
+    sections.handyman = new Set();
+    fields.handyman = new Set();
+    for (const group of handymanGroups) {
+      const changed = changedFields('handyman', group.fields.map(([key]) => key));
+      if (changed.size) sections.handyman.add(group.label);
+      changed.forEach(key => fields.handyman.add(key));
+    }
+    for (const [field, id] of HANDYMAN_IMAGE_FIELDS) {
+      if (pendingPhotos[id]) {
+        sections.handyman.add('Images');
+        fields.handyman.add(field);
+      }
+    }
+    if (content.handyman.projects.some(project => pendingPhotos[project.id])) {
+      sections.handyman.add('Projects');
+      fields.handyman.add('projects');
+    }
+    if (sections.handyman.size) tabs.add('handyman');
+
     for (const id of Object.keys(pendingPhotos)) {
       if (content.team.some(m => m.id === id)) tabs.add('about');
       else if (content.buildingProjects.some(p => p.id === id)) tabs.add('building');
@@ -1285,14 +1423,24 @@ export default function Admin() {
     try {
       const updated = JSON.parse(JSON.stringify(content)) as SiteContent;
       const files: Array<{ path: string; content: string }> = [];
+      if (updated.handyman.canonical.trim()) {
+        let canonical: URL;
+        try { canonical = new URL(updated.handyman.canonical); }
+        catch { throw new Error('Enter a valid HTTPS canonical URL in Handyman SEO.'); }
+        if (canonical.protocol !== 'https:') throw new Error('Enter a valid HTTPS canonical URL in Handyman SEO.');
+      }
 
       // Prepare cover photo + floor plan uploads
       for (const [id, file] of Object.entries(pendingPhotos)) {
-        const base64 = await readFileAsBase64(file);
         const fname = sanitiseFilename(file.name);
-        const imagePath = `images/${fname}`;
-        files.push({ path: `public/images/${fname}`, content: base64 });
-        if (id.startsWith('fp-after-')) {
+        const imagePath = local ? photoPreviews[id] : `images/${fname}`;
+        if (!local) files.push({ path: `public/images/${fname}`, content: await readFileAsBase64(file) });
+        const handymanImageField = HANDYMAN_IMAGE_FIELDS.find(([, photoId]) => photoId === id);
+        if (handymanImageField) {
+          updated.handyman[handymanImageField[0]] = imagePath;
+        } else if (updated.handyman.projects.some(project => project.id === id)) {
+          updated.handyman.projects = updated.handyman.projects.map(project => project.id === id ? { ...project, image: imagePath } : project);
+        } else if (id.startsWith('fp-after-')) {
           const pid = id.slice('fp-after-'.length);
           updated.buildingProjects = updated.buildingProjects.map(p => p.id === pid ? { ...p, floorPlanAfter: imagePath } : p);
         } else if (id.startsWith('fp-before-')) {
@@ -1310,20 +1458,30 @@ export default function Admin() {
 
       // Prepare gallery photo uploads
       for (const [key, file] of Object.entries(pendingGallery)) {
-        const base64 = await readFileAsBase64(file);
         const fname = sanitiseFilename(file.name);
-        files.push({ path: `public/images/${fname}`, content: base64 });
+        const imagePath = local ? photoPreviews[key] : `images/${fname}`;
+        if (!local) files.push({ path: `public/images/${fname}`, content: await readFileAsBase64(file) });
         if (key.includes('-beforegal-')) {
           const projectId = key.split('-beforegal-')[0];
           updated.buildingProjects = updated.buildingProjects.map(p =>
-            p.id === projectId ? { ...p, beforePhotos: [...(p.beforePhotos || []), `images/${fname}`] } : p
+            p.id === projectId ? { ...p, beforePhotos: [...(p.beforePhotos || []), imagePath] } : p
           );
         } else {
           const projectId = key.split('-gallery-')[0];
           updated.buildingProjects = updated.buildingProjects.map(p =>
-            p.id === projectId ? { ...p, photos: [...(p.photos || []), `images/${fname}`] } : p
+            p.id === projectId ? { ...p, photos: [...(p.photos || []), imagePath] } : p
           );
         }
+      }
+
+      if (local) {
+        await saveLocalContent(updated);
+        bustContentCache();
+        snapshotRef.current = JSON.stringify(updated);
+        setContent(updated);
+        setPendingPhotos({}); setPhotoPreviews({}); setPendingGallery({}); setPendingDeletes(new Set());
+        setSaveMsg({ type: 'success', text: 'Draft saved in this browser.' });
+        return;
       }
 
       // Add content.json as the last file
@@ -1341,6 +1499,9 @@ export default function Admin() {
       for (const m of updated.team) { if (m.photo) allRefs.add('public/' + m.photo); }
       for (const r of updated.plumbing.reviews) { if (r.photo) allRefs.add('public/' + r.photo); }
       for (const r of updated.electrical.reviews) { if (r.photo) allRefs.add('public/' + r.photo); }
+      for (const image of [updated.handyman.heroImage, updated.handyman.socialImage, ...updated.handyman.projects.map(project => project.image)]) {
+        if (image) allRefs.add('public/' + image.replace(/^\//, ''));
+      }
       const safeDeletes = [...pendingDeletes].filter(dp => !allRefs.has(dp));
 
       // Single atomic commit with deletions
@@ -1392,11 +1553,11 @@ export default function Admin() {
     }
   };
 
-  if (!authed) return <LoginScreen onLogin={handleLogin} />;
+  if (!local && !authed) return <LoginScreen onLogin={handleLogin} />;
   const hasPending = Object.keys(pendingPhotos).length + Object.keys(pendingGallery).length;
   const hasAnyChanges = dirtyTabs.size > 0;
   const isSaving = saving || deploying;
-  const saveLabel = saving ? 'Saving...' : deploying ? 'Deploying...' : 'Save All Changes';
+  const saveLabel = saving ? 'Saving...' : deploying ? 'Deploying...' : local ? 'Save Local Draft' : 'Save All Changes';
 
   return (
     <div style={S.page}>
@@ -1404,7 +1565,7 @@ export default function Admin() {
       <div style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: '#0b1220', borderBottom: '1px solid #1e293b', padding: '0.9rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
         <div style={{ fontSize: '1.2rem', fontWeight: 800 }}>
           <span style={{ color: '#60a5fa' }}>URBAN</span><span style={{ color: '#94a3b8' }}>PRO</span>
-          <span style={{ color: '#475569', fontWeight: 400, fontSize: '0.8rem', marginLeft: '0.75rem' }}>Admin</span>
+          <span style={{ color: '#475569', fontWeight: 400, fontSize: '0.8rem', marginLeft: '0.75rem' }}>{local ? 'Local Admin' : 'Admin'}</span>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
           {hasPending > 0 && <span style={{ fontSize: '0.78rem', color: '#f59e0b', fontWeight: 600 }}>{hasPending} photo{hasPending > 1 ? 's' : ''} ready to upload</span>}
@@ -1412,7 +1573,7 @@ export default function Admin() {
             style={{ ...S.btnPrimary, opacity: (isSaving || (!hasAnyChanges && !deploying)) ? 0.45 : 1, cursor: (!hasAnyChanges && !deploying) ? 'not-allowed' : 'pointer' }}>
             <Save size={16} />{saveLabel}
           </button>
-          <button onClick={handleLogout} style={S.btnGhost}><LogOut size={15} /> Sign Out</button>
+          {local ? <a href="/handyman/" style={S.btnGhost}><Eye size={15} /> Preview Handyman</a> : <button onClick={handleLogout} style={S.btnGhost}><LogOut size={15} /> Sign Out</button>}
         </div>
       </div>
 
@@ -1481,6 +1642,9 @@ export default function Admin() {
           {activeTab === 'plumbing' && <PlumbingEditor content={content} onChange={setContent} onPhotoQueued={queuePhoto} photoPreviews={photoPreviews} onClearPending={clearPendingPhoto} dirtySections={dirtySections.plumbing} dirtyFields={dirtyFields.plumbing} />}
           {activeTab === 'electrical' && <ElectricalEditor content={content} onChange={setContent} onPhotoQueued={queuePhoto} photoPreviews={photoPreviews} onClearPending={clearPendingPhoto} dirtySections={dirtySections.electrical} dirtyFields={dirtyFields.electrical} />}
           {activeTab === 'about' && <AboutEditor content={content} onChange={setContent} onPhotoQueued={queuePhoto} photoPreviews={photoPreviews} dirtySections={dirtySections.about} dirtyFields={dirtyFields.about} />}
+          {activeTab === 'handyman' && <HandymanEditor content={content} onChange={setContent}
+            onPhotoQueued={queuePhoto} photoPreviews={photoPreviews} onClearPending={clearPendingPhoto}
+            dirtySections={dirtySections.handyman} dirtyFields={dirtyFields.handyman} />}
           {activeTab === 'building' && (<>
             <BuildingHeroEditor content={content} onChange={setContent} dirtySections={dirtySections.building} dirtyFields={dirtyFields.building} />
             <ProjectsEditor
