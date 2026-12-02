@@ -7,6 +7,7 @@
   --color-plumbing: #60a5fa; /* Brighter Sky Blue */
   --color-plumbing-steel: #cbd5e1; /* Lighter Steel */
   --color-plumbing-bg: #111a2e; /* Slightly elevated background */
+  --color-handyman: #419f61;
   --color-electrical: #eab308;
   --color-accent-light: #fbbf24;
   --color-bg: #0f172a;
@@ -186,3 +187,5 @@ p { font-size: var(--font-size-body); line-height: 1.6; color: var(--color-text-
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+
+@view-transition { navigation: auto; }

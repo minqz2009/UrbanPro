@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-ro
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, MessageCircle, Send, Mail, Phone } from 'lucide-react';
 import { useContent } from './hooks/useContent';
+import { HANDYMAN_PATH } from './handymanContent';
 
 // Pages
 import Home from './pages/Home';
@@ -78,6 +79,7 @@ const Header = () => {
             <Link to="/building-reno" className="nav-link">Building</Link>
             <Link to="/plumbing" className="nav-link">Plumbing</Link>
             <Link to="/electrical" className="nav-link">Electrical</Link>
+            <a href={HANDYMAN_PATH} className="nav-link">Handyman</a>
             <Link to="/about" className="nav-link">About</Link>
           </nav>
 
@@ -106,6 +108,7 @@ const Header = () => {
                 <Link to="/building-reno" className="nav-link" style={{ fontSize: '1rem' }}>Building & Reno</Link>
                 <Link to="/plumbing" className="nav-link" style={{ fontSize: '1rem' }}>Plumbing</Link>
                 <Link to="/electrical" className="nav-link" style={{ fontSize: '1rem' }}>Electrical</Link>
+                <a href={HANDYMAN_PATH} className="nav-link" style={{ fontSize: '1rem' }}>Handyman</a>
                 <Link to="/about" className="nav-link" style={{ fontSize: '1rem' }}>About</Link>
               </div>
             </motion.div>
@@ -166,6 +169,7 @@ const Footer = () => {
             Your trusted architectural, plumbing, and electrical master craftsmen across Greater Sydney.
           </p>
           <div style={{ marginTop: '1.5rem', color: 'var(--color-text-muted)', fontSize: '0.85rem', lineHeight: 2 }}>
+            <div>UrbanPro Group Pty Ltd</div>
             <div>ABN: {content.settings.abn}</div>
             <div>Contractor Licence NO: {content.settings.licence}</div>
           </div>
@@ -176,6 +180,7 @@ const Footer = () => {
             <li><Link to="/building-reno" style={{ color: 'inherit', textDecoration: 'none' }}>Building & Renovation</Link></li>
             <li><Link to="/plumbing" style={{ color: 'inherit', textDecoration: 'none' }}>Plumbing Services</Link></li>
             <li><Link to="/electrical" style={{ color: 'inherit', textDecoration: 'none' }}>Electrical Services</Link></li>
+            <li><a href={HANDYMAN_PATH}>Handyman Services</a></li>
           </ul>
         </div>
         <div style={{ flex: '1 1 250px' }}>
