@@ -848,8 +848,13 @@ function HandymanEditor({ content, onChange, onPhotoQueued, photoPreviews, onCle
     {HANDYMAN_FIELDS.map(group => <section key={group.label} style={S.card}>
       <SectionHeading dirty={ds(group.label)}>{group.label}</SectionHeading>
       {group.fields.map(([field, label]) => <Field key={field} label={label} dirty={df(field)}>
-        <input aria-label={label} style={S.input} value={page[field]}
-          onChange={event => setField(field, event.target.value)} />
+        {field === 'tradeAdvice' ? (
+          <textarea aria-label={label} style={S.textarea} rows={4} value={page[field]}
+            onChange={event => setField(field, event.target.value)} />
+        ) : (
+          <input aria-label={label} style={S.input} value={page[field]}
+            onChange={event => setField(field, event.target.value)} />
+        )}
       </Field>)}
     </section>)}
     <section style={S.card}>

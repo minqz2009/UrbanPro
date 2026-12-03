@@ -74,9 +74,21 @@ html.handyman-document, .handyman-document body {
 .hm-card svg { display: block; width: 2.8rem; height: 2.8rem; padding: .58rem; margin-bottom: .9rem; background: var(--hm-card-icon-background, #284c3e); color: var(--hm-card-icon-ink, var(--hm-accent)); }
 .hm-card-title { display: block; font-size: 1.25rem; line-height: 1.25; font-weight: 750; margin-bottom: .7rem; }
 .hm-card-description { display: block; font-size: .96rem; line-height: 1.6; color: var(--hm-card-description, var(--color-text-muted)); }
-.hm-trade-advice { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--color-surface); border-left: 3px solid var(--hm-accent); }
-.hm-trade-advice h3 { margin: 0 0 .5rem; font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
-.hm-trade-advice p { max-width: 72ch; margin: 0; }
+.hm-trade-advice {
+  --color-text: #17382c;
+  --color-text-muted: #2d4a3b;
+  --hm-accent: #1e4737;
+  background: #c4cdb3;
+  color: var(--color-text);
+  padding-block: clamp(3rem, 6.5vw, 6rem);
+  scroll-margin-top: 74px;
+}
+.hm-trade-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.hm-trade-layout h2 { max-width: 14ch; margin: 0; font-size: clamp(2.5rem, 5.3vw, 4.6rem); line-height: 1.03; letter-spacing: -.05em; text-wrap: balance; }
+.hm-trade-copy:only-child { grid-column: 1 / -1; }
+.hm-trade-copy p { max-width: 64ch; margin: 0 0 1.4rem; }
+.hm-trade-copy .hm-button { color: #f2f8f4; }
+.hm-trade-copy .hm-button:hover { background: #10291f; color: #f2f8f4; }
 .hm-project-grid { display: grid; grid-template-rows: auto; grid-auto-flow: column;
   grid-auto-columns: calc((100% - 2rem) / 3); gap: 1rem;
   overflow-x: auto; scrollbar-color: #718f80 transparent;
@@ -132,7 +144,7 @@ html.handyman-document, .handyman-document body {
 }
 @media (max-width: 768px) {
   .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-hero-layout, .hm-contact { grid-template-columns: 1fr; }
+  .hm-hero-layout, .hm-contact, .hm-trade-layout { grid-template-columns: 1fr; }
   .hm-hero-copy { padding-top: 0; }
   .hm-project-grid { grid-auto-columns: calc((100% - 1rem) / 2); }
 }
