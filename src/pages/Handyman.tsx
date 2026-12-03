@@ -28,6 +28,14 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
   const [phoneMissing, setPhoneMissing] = useState(false);
   const [quoteStatus, setQuoteStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const quoteInFlight = useRef(false);
+  const quoteConfirmation = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = quoteConfirmation.current;
+    if (quoteStatus !== 'sent' || !heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [quoteStatus]);
+
   const reduceMotion = useReducedMotion();
   const animate = !reduceMotion && !staticRender;
   const reveal = {
@@ -74,7 +82,6 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
       if (!response.ok) throw new Error('Quote was not accepted');
       const receipt = await response.json();
       if (receipt?.success !== true && receipt?.ok !== true) throw new Error('Quote was not accepted');
-      form.reset();
       setQuoteStatus('sent');
     } catch {
       setQuoteStatus('error');
@@ -179,7 +186,13 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
         </section>}
 
         <section id="contact" className="hm-quote-area">
-          <div className="hm-section container hm-contact">
+          {quoteStatus === 'sent' ? (
+            <div className="hm-section container hm-quote-confirmation">
+              <h2 ref={quoteConfirmation} tabIndex={-1}>
+                {localPreview ? 'Test request saved locally.' : 'Thanks, we’ve received your quote request.'}
+              </h2>
+            </div>
+          ) : <div className="hm-section container hm-contact">
             <motion.div {...reveal}>
               <h2>{content.contactHeading}</h2>
               <p>{content.contactSubtitle}</p>
@@ -199,14 +212,11 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
               <button type="submit" className="hm-button hm-wide" disabled={quoteStatus === 'sending'}>
                 {quoteStatus === 'sending' ? 'Submitting…' : 'Submit quote request'}<ArrowRight size={18} />
               </button>
-              {quoteStatus === 'sent' && <p className="hm-wide" role="status">
-                {localPreview ? 'Test request saved locally.' : 'Thanks, we’ve received your quote request.'}
-              </p>}
               {quoteStatus === 'error' && <p className="hm-wide" role="alert">
                 The request could not be submitted. Try again or call {content.phone}.
               </p>}
             </motion.form> : !staticRender && <p>To request a quote, call {content.phone} or email our team.</p>}
-          </div>
+          </div>}
         </section>
       </main>
       <footer className="hm-footer">

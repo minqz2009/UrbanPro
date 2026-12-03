@@ -102,6 +102,8 @@ html.handyman-document, .handyman-document body {
 }
 .hm-contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(2rem, 6vw, 5rem); }
 .hm-contact h2 { font-size: clamp(2.85rem, 6vw, 5.2rem); letter-spacing: -.05em; }
+.hm-quote-confirmation { display: grid; place-items: center; min-height: clamp(18rem, 48vh, 30rem); text-align: center; }
+.hm-quote-confirmation h2 { max-width: 21ch; margin: 0; font-size: clamp(2.25rem, 5.5vw, 4.5rem); line-height: 1.1; letter-spacing: -.045em; }
 .hm-contact-links { margin-top: 1.75rem; display: grid; gap: .5rem; max-width: 28rem; }
 .hm-contact-links a, .hm-footer a { display: inline-flex; align-items: center; gap: .6rem; overflow-wrap: anywhere; }
 .hm-contact-links a { padding: .85rem 1rem; background: var(--hm-quote-green); color: #f9fbf6; font-weight: 650; }
