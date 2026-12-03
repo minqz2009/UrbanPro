@@ -6,7 +6,7 @@ import { HandymanPage } from './pages/Handyman';
 export function HandymanApp() {
   const { content } = useContent();
   const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-  const quoteEndpoint = localPreview ? '/api/handyman-quote' : import.meta.env.VITE_HANDYMAN_QUOTE_ENDPOINT;
+  const quoteEndpoint = localPreview ? '/api/handyman-quote' : import.meta.env.VITE_HANDYMAN_QUOTE_ENDPOINT?.trim();
   const seo = handymanSeo(content.handyman);
   return (
     <>
