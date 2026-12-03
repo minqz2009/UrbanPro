@@ -172,12 +172,21 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
                 </motion.article>
               ))}
             </div>
-            {content.tradeAdvice && <motion.div className="hm-trade-advice" {...reveal}>
-              {content.tradeAdviceHeading && <h3>{content.tradeAdviceHeading}</h3>}
-              <p>{content.tradeAdvice}</p>
-            </motion.div>}
           </div>
         </section>
+
+        {content.tradeAdvice && <section id="trade-advice" className="hm-trade-advice"
+          aria-labelledby={content.tradeAdviceHeading ? 'hm-trade-heading' : undefined}>
+          <motion.div className="container hm-trade-layout" {...reveal}>
+            {content.tradeAdviceHeading && <h2 id="hm-trade-heading">{content.tradeAdviceHeading}</h2>}
+            <div className="hm-trade-copy">
+              {content.tradeAdvice.split(/\r?\n\s*\r?\n/).filter(paragraph => paragraph.trim()).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+              <a className="hm-button" href="#contact">{content.quoteLabel}<ArrowRight size={18} /></a>
+            </div>
+          </motion.div>
+        </section>}
 
         {projects.length > 0 && <section id="projects" className="hm-projects">
           <div className="hm-section container">
