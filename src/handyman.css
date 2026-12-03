@@ -74,6 +74,9 @@ html.handyman-document, .handyman-document body {
 .hm-card svg { display: block; width: 2.8rem; height: 2.8rem; padding: .58rem; margin-bottom: .9rem; background: var(--hm-card-icon-background, #284c3e); color: var(--hm-card-icon-ink, var(--hm-accent)); }
 .hm-card-title { display: block; font-size: 1.25rem; line-height: 1.25; font-weight: 750; margin-bottom: .7rem; }
 .hm-card-description { display: block; font-size: .96rem; line-height: 1.6; color: var(--hm-card-description, var(--color-text-muted)); }
+.hm-trade-advice { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--color-surface); border-left: 3px solid var(--hm-accent); }
+.hm-trade-advice h3 { margin: 0 0 .5rem; font-size: clamp(1.3rem, 2.5vw, 1.85rem); }
+.hm-trade-advice p { max-width: 72ch; margin: 0; }
 .hm-project-grid { display: grid; grid-template-rows: auto; grid-auto-flow: column;
   grid-auto-columns: calc((100% - 2rem) / 3); gap: 1rem;
   overflow-x: auto; scrollbar-color: #718f80 transparent;

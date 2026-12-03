@@ -795,6 +795,7 @@ const HANDYMAN_FIELDS = [
   { label: 'Page and home card', fields: [
     ['name', 'Business name'], ['heroHeading', 'Hero heading'], ['heroSlogan', 'Hero slogan'], ['heroSubtitle', 'Hero description'],
     ['teamNote', 'Company and follow-up note'], ['homeDescription', 'Group home card description'], ['servicesHeading', 'Services heading'],
+    ['tradeAdviceHeading', 'Trade advice heading'], ['tradeAdvice', 'Trade advice'],
     ['projectsHeading', 'Projects heading'], ['projectsIntro', 'Projects introduction'], ['quoteLabel', 'Quote button label'],
   ] },
   { label: 'Contact', fields: [

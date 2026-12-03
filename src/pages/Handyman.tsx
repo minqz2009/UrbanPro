@@ -172,6 +172,10 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
                 </motion.article>
               ))}
             </div>
+            {content.tradeAdvice && <motion.div className="hm-trade-advice" {...reveal}>
+              {content.tradeAdviceHeading && <h3>{content.tradeAdviceHeading}</h3>}
+              <p>{content.tradeAdvice}</p>
+            </motion.div>}
           </div>
         </section>
 

@@ -18,6 +18,8 @@ export interface HandymanContent {
   heroImage: string;
   homeDescription: string;
   servicesHeading: string;
+  tradeAdviceHeading: string;
+  tradeAdvice: string;
   projectsHeading: string;
   projectsIntro: string;
   contactHeading: string;
@@ -45,6 +47,8 @@ export const DEFAULT_HANDYMAN: HandymanContent = {
   heroImage: "images/handyman-wrench-hero.jpg",
   homeDescription: "Sydney home repairs, installations and property maintenance for homeowners, property managers and strata.",
   servicesHeading: "Handyman services for everyday repairs",
+  tradeAdviceHeading: "Handyman or a licensed trade?",
+  tradeAdvice: "Start with UrbanPro. We’ll give you practical advice on what our handyman team can handle. If your job needs a licensed plumber or electrician, we’ll explain why and put you in touch with one of the licensed tradespeople we work with.",
   projectsHeading: "Repairs, installations and improvements",
   projectsIntro: "Here’s a look at how we help keep properties in good shape. If you have one job in mind or a whole list that needs attention, tell us what you’d like done and we’ll help you work through it.",
   contactHeading: "Get a quote",
