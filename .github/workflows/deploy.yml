@@ -36,6 +36,8 @@ jobs:
         continue-on-error: true
 
       - name: Build
+        env:
+          VITE_HANDYMAN_QUOTE_ENDPOINT: ${{ vars.HANDYMAN_QUOTE_ENDPOINT }}
         run: npm run build
 
       - name: Setup Pages

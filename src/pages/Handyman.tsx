@@ -67,11 +67,13 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
     try {
       const response = await fetch(quoteEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
         signal: AbortSignal.timeout(15000),
       });
-      if (!response.ok || (await response.json()).success !== true) throw new Error('Quote was not accepted');
+      if (!response.ok) throw new Error('Quote was not accepted');
+      const receipt = await response.json();
+      if (receipt?.success !== true && receipt?.ok !== true) throw new Error('Quote was not accepted');
       form.reset();
       setQuoteStatus('sent');
     } catch {
