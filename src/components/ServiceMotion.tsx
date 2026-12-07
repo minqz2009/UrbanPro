@@ -21,6 +21,6 @@ export function quoteReveal(enabled: boolean, delay = 0) {
     initial: enabled ? { opacity: 0, y: 28 } : false as const,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: '0px 0px -48px 0px' as const },
-    transition: { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 1.9, delay, ease: [0.25, 0.65, 0.35, 1] as const },
   };
 }
