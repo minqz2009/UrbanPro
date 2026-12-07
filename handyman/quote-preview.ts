@@ -41,7 +41,7 @@ export function quotePreviewPlugin(): Plugin {
     }));
     if (Object.entries(fields).some(([key, limit]) =>
       requestFields[key].length > limit)) return reply(400);
-    if (!requestFields.suburb || !requestFields.details || !requestFields.phone) return reply(400);
+    if (!requestFields.suburb || !requestFields.details || (!requestFields.phone && !requestFields.email)) return reply(400);
     if (requestFields.service && (!['Building', 'Plumbing', 'Electrical'].includes(requestFields.service) || !requestFields.name)) return reply(400);
     if (requestFields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestFields.email)) return reply(400);
 
