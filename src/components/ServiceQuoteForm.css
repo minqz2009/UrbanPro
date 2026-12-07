@@ -1,12 +1,20 @@
 .service-quote {
   --quote-accent: var(--color-text);
-  max-width: 38rem;
-  margin: -1.75rem auto 2.5rem;
+  width: min(42rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem);
+  scroll-margin-top: 6rem;
   color: var(--color-text);
 }
 
 .service-quote[data-service="Plumbing"] { --quote-accent: var(--color-plumbing); }
 .service-quote[data-service="Electrical"] { --quote-accent: var(--color-electrical); }
+
+.service-quote h2 {
+  font-size: var(--font-size-h3);
+  line-height: 1.15;
+  text-align: center;
+}
 
 .service-quote-trigger {
   display: inline-flex;
@@ -14,15 +22,15 @@
   justify-content: center;
   gap: 0.65rem;
   padding: 1rem 1.5rem;
-  border: 2px solid var(--quote-accent);
-  color: var(--quote-accent);
+  border: 2px solid var(--color-plumbing);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
   font-weight: 800;
   cursor: pointer;
-  list-style: none;
 }
 
-.service-quote-trigger::-webkit-details-marker { display: none; }
-.service-quote[open] .service-quote-chevron { transform: rotate(180deg); }
+.service-quote-trigger:hover { border-color: var(--color-text); }
 
 .service-quote-form,
 .service-quote-notice {

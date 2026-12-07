@@ -1,12 +1,35 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ChevronDown, ClipboardList } from 'lucide-react';
+import { ArrowDown, ClipboardList } from 'lucide-react';
 import { translate as t } from '../i18n';
 import { quoteDelivery, sendQuoteRequest } from '../services/quotes';
 import './ServiceQuoteForm.css';
 
 type Service = 'Building' | 'Plumbing' | 'Electrical';
 
-export function ServiceQuoteForm({ service, label = t("Send Us a Quote Request") }: { service: Service; label?: string }) {
+const quoteSectionId = 'service-quote-request';
+
+export function ServiceQuoteButton() {
+  function scrollToQuote() {
+    const section = document.getElementById(quoteSectionId);
+    if (!section) return;
+    section.querySelector('h2')?.focus({ preventScroll: true });
+    section.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
+  }
+
+  return (
+    <button type="button" className="service-quote-trigger" onClick={scrollToQuote} aria-controls={quoteSectionId}>
+      <ClipboardList size={20} aria-hidden="true" />
+      {t("Send Us a Quote")}
+      <ArrowDown size={18} aria-hidden="true" />
+    </button>
+  );
+}
+
+export function ServiceQuoteForm({ service }: { service: Service }) {
+  const label = t("Send Us a Quote Request");
   const { endpoint, localPreview } = quoteDelivery();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'error'>('idle');
   const inFlight = useRef(false);
@@ -41,12 +64,8 @@ export function ServiceQuoteForm({ service, label = t("Send Us a Quote Request")
   }
 
   return (
-    <details className="service-quote" data-service={service}>
-      <summary className="service-quote-trigger">
-        <ClipboardList size={21} aria-hidden="true" />
-        {label}
-        <ChevronDown className="service-quote-chevron" size={18} aria-hidden="true" />
-      </summary>
+    <section id={quoteSectionId} className="service-quote" data-service={service} aria-labelledby="service-quote-heading">
+      <h2 id="service-quote-heading" tabIndex={-1}>{label}</h2>
       {status === 'sent' ? (
         <p className="service-quote-notice" ref={confirmation} tabIndex={-1}>
           {t(localPreview ? "Test request saved locally." : "Thanks, we’ve received your quote request.")}
@@ -65,6 +84,6 @@ export function ServiceQuoteForm({ service, label = t("Send Us a Quote Request")
           </button>
         </form>
       ) : <p className="service-quote-notice">{t("Online quotes are unavailable. Please call or use Email Us.")}</p>}
-    </details>
+    </section>
   );
 }
