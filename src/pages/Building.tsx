@@ -1,4 +1,5 @@
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
+import { ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform, AnimatePresence, useSpring } from 'framer-motion';
@@ -559,6 +560,7 @@ const Building = () => {
                   </a>
                 )}
               </div>
+              <ServiceQuoteForm service="Building" />
               <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
                 <span>ABN: {content.settings.abn}</span>
                 <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>

@@ -1,4 +1,5 @@
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
+import { ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
@@ -490,6 +491,7 @@ const Plumbing = () => {
                 </a>
               )}
             </div>
+            <ServiceQuoteForm service="Plumbing" />
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
               <span>UrbanPro Plumbing Pty Ltd</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>

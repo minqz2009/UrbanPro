@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { handymanSeo } from './handymanContent';
 import { useContent } from './hooks/useContent';
 import { HandymanPage } from './pages/Handyman';
+import { quoteDelivery } from './services/quotes';
 
 export function HandymanApp() {
   const { content } = useContent();
-  const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-  const quoteEndpoint = localPreview ? '/api/handyman-quote' : import.meta.env.VITE_HANDYMAN_QUOTE_ENDPOINT?.trim();
+  const { endpoint: quoteEndpoint, localPreview } = quoteDelivery();
   const language = pageLanguage();
   const copy = localizeContent(content.handyman, language);
   const seo = handymanSeo(language === 'zh' ? { ...copy, canonical: groupOrigin + handymanPage('zh') } : copy);

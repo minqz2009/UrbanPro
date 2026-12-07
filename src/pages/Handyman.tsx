@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ClipboardCheck, Drill, Home, Mail, MapPin, Menu,
 import { HANDYMAN_LINKS, handymanImage } from '../handymanContent';
 import type { HandymanContent } from '../handymanContent';
 import { Icon } from '../icons';
+import { sendQuoteRequest } from '../services/quotes';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -80,15 +81,7 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
     quoteInFlight.current = true;
     setQuoteStatus('sending');
     try {
-      const response = await fetch(quoteEndpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error('Quote was not accepted');
-      const receipt = await response.json();
-      if (receipt?.success !== true && receipt?.ok !== true) throw new Error('Quote was not accepted');
+      await sendQuoteRequest(quoteEndpoint, values);
       setQuoteStatus('sent');
     } catch {
       setQuoteStatus('error');

@@ -262,7 +262,10 @@ assert(adminTsx.indexOf('await saveLocalContent(updated)') < adminTsx.indexOf('a
 assert(githubTs.includes('if (isLocalAdmin()) throw'), 'GitHub requests are independently blocked in local Admin');
 assert(appTsx.includes('href={handymanPage()}') && homepage.includes('href={handymanPage()}'),
   'Group navigation and card use a direct Handyman URL');
-assert(handymanTsx.includes('fetch(quoteEndpoint') && handymanTsx.includes('Submit quote request'), 'quote form submits directly to the configured receiver');
+const quoteDelivery = readFileSync(join(root, 'src/services/quotes.ts'), 'utf-8');
+assert(handymanTsx.includes('sendQuoteRequest(quoteEndpoint, values)')
+  && handymanTsx.includes('Submit quote request')
+  && quoteDelivery.includes('fetch(endpoint'), 'quote form submits directly to the configured receiver');
 assert(handymanEntry.includes('<!--handyman-content-->') && viteConfig.includes('renderToString(createElement(HandymanPage'),
   'Handyman is rendered to HTML during the build');
 assert(viteConfig.includes("handyman: 'handyman/index.html'"), 'Pages artifact has a distinct Handyman HTML entry');
