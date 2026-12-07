@@ -1,0 +1,75 @@
+.service-quote {
+  --quote-accent: var(--color-text);
+  max-width: 38rem;
+  margin: -1.75rem auto 2.5rem;
+  color: var(--color-text);
+}
+
+.service-quote[data-service="Plumbing"] { --quote-accent: var(--color-plumbing); }
+.service-quote[data-service="Electrical"] { --quote-accent: var(--color-electrical); }
+
+.service-quote-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--quote-accent);
+  color: var(--quote-accent);
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-quote-trigger::-webkit-details-marker { display: none; }
+.service-quote[open] .service-quote-chevron { transform: rotate(180deg); }
+
+.service-quote-form,
+.service-quote-notice {
+  margin-top: 1rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.service-quote-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.service-quote-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.service-quote-form input,
+.service-quote-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-text-muted);
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.service-quote-form textarea { resize: vertical; }
+.service-quote-wide { grid-column: 1 / -1; }
+
+.service-quote-submit {
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: var(--quote-accent);
+  color: var(--color-bg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.service-quote-submit:disabled { opacity: 0.65; cursor: wait; }
+
+@media (max-width: 540px) {
+  .service-quote-form { grid-template-columns: 1fr; }
+}
