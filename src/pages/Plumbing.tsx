@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
+import { formatAustralianPhone } from '../services/contactPhone';
 import { Icon } from '../icons';
 
 const Plumbing = () => {
@@ -14,7 +15,6 @@ const Plumbing = () => {
 
   const emergencyInfo = { text: t("EMERGENCY 24/7"), subtext: t("Covering all Sydney area") };
 
-  const formatPhone = (p: string) => p.replace('+61', '+61 ').replace(/(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
 
   const phoneLinks = [
     content.plumbing.phone1 && { tel: content.plumbing.phone1, name: content.plumbing.phone1Name },
@@ -61,6 +61,7 @@ const Plumbing = () => {
         '--color-text': '#ffffff',
         '--color-text-muted': '#e1e8f1',
         '--color-plumbing-steel': '#e4ebf4',
+        '--plumbing-wash': '#d5e9f8',
         backgroundColor: 'var(--color-plumbing-bg)',
         color: 'var(--color-text)',
       } as CSSProperties}
@@ -101,7 +102,7 @@ const Plumbing = () => {
               >
                 {plumbing.guarantees.map((item) => (
                   <div key={item.id} className="guarantee-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem', flex: '1 1 160px', position: 'relative', zIndex: 1 }}>
-                    <div className="guarantee-icon" style={{ color: 'var(--color-plumbing)', backgroundColor: 'rgba(59,130,246,0.1)', padding: '0.9rem', borderRadius: '4px' }}>
+                    <div className="guarantee-icon" style={{ color: '#214b6e', backgroundColor: 'var(--plumbing-wash)', padding: '0.9rem', borderRadius: '4px' }}>
                       <Icon name={item.icon} size={28} />
                     </div>
                     <div style={{ textAlign: 'center' }}>
@@ -136,7 +137,7 @@ const Plumbing = () => {
 
         {/* Command Center */}
         <div className="plumb-cmd-bar" style={{
-          background: 'var(--color-bg)',
+          background: 'var(--plumbing-wash)',
           borderTop: '2px solid var(--color-plumbing)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,
         }}>
@@ -232,15 +233,15 @@ const Plumbing = () => {
           <div className="container mobile-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div className="hero-cmd-label" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
               <div style={{ position: 'relative' }}>
-                <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: 'white', boxShadow: '0 0 14px white', animation: 'pulse-glow 2s infinite' }} />
-                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '22px', height: '22px', borderRadius: '50%', border: '2px solid var(--color-plumbing)', animation: 'pulse-glow 2s infinite linear reverse' }} />
+                <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#235579', animation: 'pulse-glow 2s infinite' }} />
+                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '22px', height: '22px', borderRadius: '50%', border: '2px solid #235579', animation: 'pulse-glow 2s infinite linear reverse' }} />
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.15rem' }}>
-                  <span style={{ backgroundColor: 'var(--color-plumbing)', color: 'var(--color-bg)', padding: '0.15rem 0.5rem', fontSize: '0.6rem', fontWeight: 900, borderRadius: '2px' }}>{plumbing.commandCenter.liveLabel}</span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'white' }}>{plumbing.commandCenter.title}</span>
+                  <span style={{ backgroundColor: '#235579', color: 'white', padding: '0.15rem 0.5rem', fontSize: '0.6rem', fontWeight: 900, borderRadius: '2px' }}>{plumbing.commandCenter.liveLabel}</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#182435' }}>{plumbing.commandCenter.title}</span>
                 </div>
-                <span style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-plumbing)', letterSpacing: '0.15em' }}>
+                <span style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#235579', letterSpacing: '0.15em' }}>
                   {plumbing.commandCenter.subtitle}
                 </span>
               </div>
@@ -252,7 +253,7 @@ const Plumbing = () => {
                   <PhoneCall size={17} className="link-icon" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Call")}{' '}{p.name}</span>
-                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
+                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 500 }}>{formatAustralianPhone(p.tel)}</span>
                   </div>
                 </a>
               ))}

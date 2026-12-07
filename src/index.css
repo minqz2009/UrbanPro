@@ -214,3 +214,61 @@ p { font-size: var(--font-size-body); line-height: 1.6; color: var(--color-text-
 .language-switch:hover, .language-switch:focus-visible {
   color: var(--color-accent);
 }
+
+.floating-contact {
+  --floating-accent: #245578;
+  --floating-accent-text: #fff;
+  position: fixed;
+  right: clamp(.75rem, 2vw, 1.5rem);
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  z-index: 999;
+}
+.floating-contact[data-electrical] {
+  --floating-accent: #f1bb47;
+  --floating-accent-text: #2d230e;
+}
+.floating-contact-toggle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-left: auto;
+  border: 0;
+  border-radius: .35rem;
+  background: var(--floating-accent);
+  color: var(--floating-accent-text);
+  box-shadow: 0 4px 16px #0004;
+  cursor: pointer;
+}
+.floating-contact-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .55rem);
+  display: grid;
+  gap: .55rem;
+  width: min(17rem, calc(100vw - 1.75rem));
+  padding: .7rem;
+  background: #fff;
+  color: #192639;
+  border: 1px solid #bcc7d4;
+  border-radius: .45rem;
+  box-shadow: 0 10px 30px #0004;
+}
+.floating-contact-action {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .55rem .7rem;
+  border: 1px solid #a9bacb;
+  background: #f3f7fb;
+  color: #192639;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.floating-contact-action small { display: block; color: #40556b; }
+.floating-contact-quote { background: var(--floating-accent); border-color: var(--floating-accent); color: var(--floating-accent-text); }
+.floating-contact-services { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.floating-contact-services a { padding: .4rem; color: #214b72; font-weight: 600; text-decoration: underline; }

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
+import { formatAustralianPhone } from '../services/contactPhone';
 import { Icon } from '../icons';
 
 const Electrical = () => {
@@ -12,7 +13,6 @@ const Electrical = () => {
   const electrical = content.electrical;
   const settings = content.settings;
 
-  const formatPhone = (p: string) => p.replace('+61', '+61 ').replace(/(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
   const phoneLinks = [
     content.electrical.phone1 && { tel: content.electrical.phone1, name: content.electrical.phone1Name },
     content.electrical.phone2 && { tel: content.electrical.phone2, name: content.electrical.phone2Name },
@@ -252,7 +252,7 @@ const Electrical = () => {
                   <PhoneCall size={17} className="link-icon-elec" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Call")}{' '}{p.name}</span>
-                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
+                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem', fontWeight: 500 }}>{formatAustralianPhone(p.tel)}</span>
                   </div>
                 </a>
               ))}

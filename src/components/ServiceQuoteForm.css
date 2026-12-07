@@ -1,24 +1,28 @@
 .service-quote {
+  --color-text: #182435;
+  --color-text-muted: #37475b;
   --quote-panel: #f8fafc;
   --quote-button: #253449;
   --quote-outline: #9baaba;
   padding: clamp(3rem, 7vw, 6rem) 0;
   scroll-margin-top: 6rem;
   background: #e2e8f0;
-  color: #182435;
+  color: var(--color-text);
 }
 
 .service-quote[data-service="Plumbing"] {
   --quote-button: #173953;
-  background: #cfe4f4;
+  background: var(--plumbing-wash, #cfe4f4);
 }
 
 .service-quote[data-service="Electrical"] {
+  --color-text: #2d230d;
+  --color-text-muted: #594624;
   --quote-panel: #fffaf0;
   --quote-button: #362705;
   --quote-outline: #a8915d;
-  background: #f4cb70;
-  color: #2d230d;
+  background: #fff0cb;
+  border-top: 4px solid #efb432;
 }
 
 .service-quote-layout {
