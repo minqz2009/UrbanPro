@@ -10,7 +10,6 @@ export interface SiteSettings {
   phone2Name: string;
   email: string;
   abn: string;
-  licence: string;
 }
 
 export interface StatItem { value: string; label: string; }
@@ -61,6 +60,8 @@ export interface CommandCenter {
 }
 
 export interface PlumbingContent extends PagePhones {
+  email: string;
+  licence: string;
   heroHeading: string;
   heroSubtitle: string;
   guarantees: ConfigItem[];
@@ -75,6 +76,7 @@ export interface PlumbingContent extends PagePhones {
 }
 
 export interface ElectricalContent extends PagePhones {
+  email: string;
   heroHeading: string;
   heroSubtitle: string;
   guarantees: ConfigItem[];
@@ -139,7 +141,6 @@ const DEFAULT_SETTINGS: SiteSettings = {
   phone2Name: 'Leo',
   email: 'admin@urbanprogroup.com.au',
   abn: '79 697 008 889',
-  licence: '280492C',
 };
 
 const PLUMBING_GUARANTEES: ConfigItem[] = [
@@ -213,6 +214,8 @@ const DEFAULT: SiteContent = {
     teamSubheading: 'Three experienced tradespeople. One shared commitment to doing the job right.',
   },
   plumbing: {
+    email: 'service@urbanproplumbing.com.au',
+    licence: 'NSW: 493475C · VIC: 127696',
     phone1: DEFAULT_SETTINGS.phone1,
     phone1Name: DEFAULT_SETTINGS.phone1Name,
     phone2: DEFAULT_SETTINGS.phone2,
@@ -230,6 +233,7 @@ const DEFAULT: SiteContent = {
     commandCenter: { liveLabel: 'LIVE', title: 'Command Center', subtitle: 'Sydney Region Techs Online' },
   },
   electrical: {
+    email: DEFAULT_SETTINGS.email,
     phone1: DEFAULT_SETTINGS.phone1,
     phone1Name: DEFAULT_SETTINGS.phone1Name,
     phone2: DEFAULT_SETTINGS.phone2,

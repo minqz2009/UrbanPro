@@ -346,7 +346,7 @@ const Building = () => {
         "name": "Building Renovations Sydney",
         "provider": {"@type": "LocalBusiness", "name": "UrbanPro", "telephone": content.settings.phone1, "image": "https://urbanproplumbing.com.au/images/building-hero.jpg", "priceRange": "$$$"},
         "areaServed": ["Sydney CBD", "Eastern Suburbs", "Inner West", "North Shore", "Northern Beaches", "Southern Sydney", "Bondi", "Vaucluse", "Paddington", "Surry Hills", "Double Bay", "Mosman", "Chatswood", "Parramatta"],
-        "description": "Sydney builder — new home construction, heritage restorations, extensions, kitchen and bathroom renovations, architectural builds. Licensed (280492C), insured, end-to-end project management across Greater Sydney.",
+        "description": "Sydney builder — new home construction, heritage restorations, extensions, kitchen and bathroom renovations, architectural builds. Insured, end-to-end project management across Greater Sydney.",
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "25"}
       })}</script>
     </Helmet>
@@ -561,8 +561,6 @@ const Building = () => {
               </div>
               <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
                 <span>ABN: {content.settings.abn}</span>
-                <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-                <span>{t("Contractor Licence NO:")}{' '}{content.settings.licence}</span>
                 <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
                 {content.settings.email && <span>{content.settings.email}</span>}
               </div>

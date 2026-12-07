@@ -643,9 +643,6 @@ function SettingsEditor({ content, onChange, dirtySections, dirtyFields }: { con
         <Field label="ABN" dirty={df('abn')}>
           <input style={S.input} value={s.abn} onChange={e => set('abn', e.target.value)} placeholder="79 697 008 889" />
         </Field>
-        <Field label="Contractor Licence No." dirty={df('licence')}>
-          <input style={S.input} value={s.licence} onChange={e => set('licence', e.target.value)} placeholder="280492C" />
-        </Field>
       </div>
     </div>
   );
@@ -696,6 +693,12 @@ function PlumbingEditor({ content, onChange, onPhotoQueued, photoPreviews, onCle
       </Field>
       <SectionHeading dirty={ds('Contact Buttons')}>Contact Buttons</SectionHeading>
       <p style={{ color: '#475569', fontSize: '0.8rem', marginBottom: '1rem', marginTop: '-0.75rem' }}>Leave a number empty to hide that call button on this page. Fill in a number here to override the global phone setting.</p>
+      <Field label="Plumbing Email Address" dirty={df('email')}>
+        <input style={S.input} type="email" value={p.email} onChange={e => setField('email', e.target.value)} />
+      </Field>
+      <Field label="Plumbing Contractor Licence No." dirty={df('licence')}>
+        <input style={S.input} value={p.licence} onChange={e => setField('licence', e.target.value)} />
+      </Field>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
         <Field label="Button 1 — Number (optional)" dirty={df('phone1')}><input style={S.input} value={p.phone1} onChange={e => setField('phone1', e.target.value)} placeholder="+61412242997 (or leave blank)" /></Field>
         <Field label="Button 1 — Display Name" dirty={df('phone1Name')}>
@@ -753,6 +756,9 @@ function ElectricalEditor({ content, onChange, onPhotoQueued, photoPreviews, onC
       </Field>
       <SectionHeading dirty={ds('Contact Buttons')}>Contact Buttons</SectionHeading>
       <p style={{ color: '#475569', fontSize: '0.8rem', marginBottom: '1rem', marginTop: '-0.75rem' }}>Leave a number empty to hide that call button on this page. Fill in a number here to override the global phone default.</p>
+      <Field label="Electrical Email Address" dirty={df('email')}>
+        <input style={S.input} type="email" value={e.email} onChange={e2 => setField('email', e2.target.value)} />
+      </Field>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
         <Field label="Button 1 — Number (optional)" dirty={df('phone1')}><input style={S.input} value={e.phone1} onChange={e2 => setField('phone1', e2.target.value)} placeholder="+61412242997 (or leave blank)" /></Field>
         <Field label="Button 1 — Display Name" dirty={df('phone1Name')}>
@@ -1281,9 +1287,9 @@ export default function Admin() {
       tabs.add('settings');
       const ss = new Set<string>();
       if (fieldsChanged('settings', ['phone1','phone1Name','phone2','phone2Name','email'])) ss.add('Contact Information');
-      if (fieldsChanged('settings', ['abn','licence'])) ss.add('Business Details');
+      if (fieldsChanged('settings', ['abn'])) ss.add('Business Details');
       sections.settings = ss;
-      fields.settings = changedFields('settings', ['phone1','phone1Name','phone2','phone2Name','email','abn','licence']);
+      fields.settings = changedFields('settings', ['phone1','phone1Name','phone2','phone2Name','email','abn']);
     }
     // Home sections
     if (JSON.stringify(content.home) !== JSON.stringify(snap.home)) {
@@ -1299,14 +1305,14 @@ export default function Admin() {
       tabs.add('plumbing');
       const ss = new Set<string>();
       if (fieldsChanged('plumbing', ['heroHeading','heroSubtitle'])) ss.add('Hero');
-      if (fieldsChanged('plumbing', ['phone1','phone1Name','phone2','phone2Name'])) ss.add('Contact Buttons');
+      if (fieldsChanged('plumbing', ['phone1','phone1Name','phone2','phone2Name','email','licence'])) ss.add('Contact Buttons');
       if (fieldsChanged('plumbing', ['guarantees'])) ss.add('Guarantees');
       if (fieldsChanged('plumbing', ['services'])) ss.add('Services');
       if (fieldsChanged('plumbing', ['benefits'])) ss.add('Benefits');
       if (fieldsChanged('plumbing', ['reviews','overallRating','reviewCountLabel','showReviews','mapsUrl'])) ss.add('Google Reviews');
       if (fieldsChanged('plumbing', ['commandCenter'])) ss.add('Command Center');
       sections.plumbing = ss;
-      const pf = changedFields('plumbing', ['heroHeading','heroSubtitle','phone1','phone1Name','phone2','phone2Name']);
+      const pf = changedFields('plumbing', ['heroHeading','heroSubtitle','phone1','phone1Name','phone2','phone2Name','email','licence']);
       const sCC = (snap.plumbing?.commandCenter || {}) as any;
       const cCC = (content.plumbing?.commandCenter || {}) as any;
       if (sCC.liveLabel !== cCC.liveLabel) pf.add('cmdLiveLabel');
@@ -1319,14 +1325,14 @@ export default function Admin() {
       tabs.add('electrical');
       const ss = new Set<string>();
       if (fieldsChanged('electrical', ['heroHeading','heroSubtitle'])) ss.add('Hero');
-      if (fieldsChanged('electrical', ['phone1','phone1Name','phone2','phone2Name'])) ss.add('Contact Buttons');
+      if (fieldsChanged('electrical', ['phone1','phone1Name','phone2','phone2Name','email'])) ss.add('Contact Buttons');
       if (fieldsChanged('electrical', ['guarantees'])) ss.add('Guarantees');
       if (fieldsChanged('electrical', ['services'])) ss.add('Services');
       if (fieldsChanged('electrical', ['benefits'])) ss.add('Benefits');
       if (fieldsChanged('electrical', ['reviews','overallRating','reviewCountLabel','showReviews','mapsUrl'])) ss.add('Google Reviews');
       if (fieldsChanged('electrical', ['commandCenter'])) ss.add('Command Center');
       sections.electrical = ss;
-      const ef = changedFields('electrical', ['heroHeading','heroSubtitle','phone1','phone1Name','phone2','phone2Name']);
+      const ef = changedFields('electrical', ['heroHeading','heroSubtitle','phone1','phone1Name','phone2','phone2Name','email']);
       const sCC = (snap.electrical?.commandCenter || {}) as any;
       const cCC = (content.electrical?.commandCenter || {}) as any;
       if (sCC.liveLabel !== cCC.liveLabel) ef.add('cmdLiveLabel');

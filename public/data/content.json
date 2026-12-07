@@ -5,8 +5,7 @@
     "phone2": "",
     "phone2Name": "",
     "email": "admin@urbanprogroup.com.au",
-    "abn": "79 697 008 889",
-    "licence": "NSW: 280492C VIC: 127696"
+    "abn": "79 697 008 889"
   },
   "home": {
     "heroSubtitle": "Building, plumbing, electrical and handyman services in Sydney and Melbourne. Our handyman team serves Greater Sydney.",
@@ -42,6 +41,8 @@
     "teamSubheading": "Three experienced tradespeople. One shared commitment to doing the job right."
   },
   "plumbing": {
+    "email": "service@urbanproplumbing.com.au",
+    "licence": "NSW: 493475C · VIC: 127696",
     "phone1": "+61412242997",
     "phone1Name": "John",
     "phone2": "",
@@ -241,6 +242,7 @@
     }
   },
   "electrical": {
+    "email": "admin@urbanprogroup.com.au",
     "phone1": "+61412242997",
     "phone1Name": "John",
     "phone2": "",
