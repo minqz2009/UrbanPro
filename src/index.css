@@ -189,3 +189,28 @@ p { font-size: var(--font-size-body); line-height: 1.6; color: var(--color-text-
 }
 
 @view-transition { navigation: auto; }
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.5vw, 1rem);
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 32px;
+  padding-inline: .6rem;
+  border: 1px solid currentColor;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.language-switch:hover, .language-switch:focus-visible {
+  color: var(--color-accent);
+}

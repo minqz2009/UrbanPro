@@ -1,8 +1,9 @@
+import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform, AnimatePresence, useSpring } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, Layout, PhoneCall, Mail } from 'lucide-react';
-import { useContent } from '../hooks/useContent';
+import { usePublicContent } from '../hooks/usePublicContent';
 import type { BuildingProject } from '../hooks/useContent';
 
 // ─── Project Detail Modal ──────────────────────────────────────────────────────
@@ -55,7 +56,7 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
     >
       {/* Close */}
       <button onClick={onClose} style={{ position: 'absolute', top: '1.5rem', right: '2rem', backgroundColor: 'transparent', color: 'rgba(255,255,255,0.7)', border: 'none', display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', zIndex: 1001, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontFamily: galleryFont }}>
-        Close <X size={22} />
+        {t("Close")}{' '}<X size={22} />
       </button>
 
       <motion.div
@@ -70,7 +71,7 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                 <motion.img
                   key={(showFloorBefore ? 'before' : 'after')}
                   src={fpCurrent}
-                  alt="Floor Plan"
+                  alt={t("Floor Plan")}
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
@@ -88,9 +89,9 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                       cursor: 'pointer', fontFamily: galleryFont, transition: 'all 0.3s ease',
                     }}
                   >
-                    <span style={{ color: showFloorBefore ? 'rgba(255,255,255,0.3)' : 'white', transition: 'color 0.3s' }}>After</span>
+                    <span style={{ color: showFloorBefore ? 'rgba(255,255,255,0.3)' : 'white', transition: 'color 0.3s' }}>{t("After")}</span>
                     <span style={{ margin: '0 0.6rem', color: 'rgba(255,255,255,0.15)', fontSize: '0.7rem' }}>⇄</span>
-                    <span style={{ color: showFloorBefore ? 'white' : 'rgba(255,255,255,0.3)', transition: 'color 0.3s' }}>Before</span>
+                    <span style={{ color: showFloorBefore ? 'white' : 'rgba(255,255,255,0.3)', transition: 'color 0.3s' }}>{t("Before")}</span>
                   </button>
                 </div>
               )}
@@ -98,10 +99,10 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
             <div style={{ padding: '1.25rem 4vw', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
               <div>
                 <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.5rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 0.2rem', color: 'white', textTransform: 'uppercase' }}>{project.title}</h3>
-                <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', margin: 0 }}>Floor Plan</p>
+                <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', margin: 0 }}>{t("Floor Plan")}</p>
               </div>
               <button onClick={() => setShowFloorPlan(false)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem', backgroundColor: 'transparent', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.15)', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: 'pointer', fontFamily: galleryFont }}>
-                ← Back to Photos
+                {t("← Back to Photos")}
               </button>
             </div>
           </div>
@@ -119,9 +120,9 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                     cursor: 'pointer', fontFamily: galleryFont, transition: 'all 0.3s ease',
                   }}
                 >
-                  <span style={{ color: showBefore ? 'rgba(255,255,255,0.3)' : 'white', transition: 'color 0.3s' }}>After</span>
+                  <span style={{ color: showBefore ? 'rgba(255,255,255,0.3)' : 'white', transition: 'color 0.3s' }}>{t("After")}</span>
                   <span style={{ margin: '0 0.6rem', color: 'rgba(255,255,255,0.15)', fontSize: '0.7rem' }}>⇄</span>
-                  <span style={{ color: showBefore ? 'white' : 'rgba(255,255,255,0.3)', transition: 'color 0.3s' }}>Before</span>
+                  <span style={{ color: showBefore ? 'white' : 'rgba(255,255,255,0.3)', transition: 'color 0.3s' }}>{t("Before")}</span>
                 </button>
               </div>
             )}
@@ -164,7 +165,7 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                 </>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'rgba(255,255,255,0.2)', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-                  No {showBefore ? 'before' : 'after'} photos
+                  {t(showBefore ? 'No before photos' : 'No after photos')}
                 </div>
               )}
             </div>
@@ -179,12 +180,12 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                 <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '380px', margin: 0 }}>{project.description}</p>
                 {hasFloorPlan && (
                   <button onClick={() => setShowFloorPlan(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem', backgroundColor: 'transparent', color: 'white', border: '1px solid rgba(255,255,255,0.25)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: 'pointer', fontFamily: galleryFont, flexShrink: 0, whiteSpace: 'nowrap', transition: 'border-color 0.2s' }}>
-                    <Layout size={15} /> View Floor Plan
+                    <Layout size={15} /> {' '}{t("View Floor Plan")}
                   </button>
                 )}
                 {hasPano && (
                   <button onClick={() => setShowPano(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.5rem', backgroundColor: 'transparent', color: 'white', border: '1px solid rgba(255,255,255,0.25)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', cursor: 'pointer', fontFamily: galleryFont, flexShrink: 0, whiteSpace: 'nowrap', transition: 'border-color 0.2s' }}>
-                    <Maximize2 size={15} /> 360° Panorama
+                    <Maximize2 size={15} /> {' '}{t("360° Panorama")}
                   </button>
                 )}
               </div>
@@ -198,13 +199,13 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                 width="100%"
                 height="100%"
                 frameBorder="0"
-                title="360 Panorama Viewer"
+                title={t("360 Panorama Viewer")}
                 allowFullScreen
                 src={`https://cdn.pannellum.org/2.5/pannellum.htm#panorama=${project.pano}&autoLoad=true`}
                 style={{ position: 'absolute', inset: 0 }}
               />
               <div style={{ position: 'absolute', top: '1rem', left: '1rem', backgroundColor: 'rgba(0,0,0,0.55)', padding: '0.4rem 0.9rem', color: 'white', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', pointerEvents: 'none', backdropFilter: 'blur(4px)' }}>
-                Interactive 360° View — drag to look around
+                {t("Interactive 360° View — drag to look around")}
               </div>
             </div>
             <div style={{ padding: '1.25rem 4vw', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
@@ -213,7 +214,7 @@ function ProjectModal({ project, onClose, galleryFont }: { project: BuildingProj
                 <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', margin: 0 }}>{project.location}</p>
               </div>
               <button onClick={() => setShowPano(false)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.25rem', backgroundColor: 'transparent', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.15)', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: 'pointer', fontFamily: galleryFont }}>
-                ← Back to Photos
+                {t("← Back to Photos")}
               </button>
             </div>
           </div>
@@ -252,7 +253,7 @@ const CaseItem = ({ project, setSelectedProject }: { project: BuildingProject, i
             style={{ width: '100%', height: 'auto', maxHeight: '70vh', objectFit: 'cover' }}
           />
           ) : (
-          <div style={{ width: '100%', height: '50vh', backgroundColor: '#1e293b', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#475569', fontSize: '0.9rem' }}>No cover image</div>
+          <div style={{ width: '100%', height: '50vh', backgroundColor: '#1e293b', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#475569', fontSize: '0.9rem' }}>{t("No cover image")}</div>
           )}
         </motion.div>
       </div>
@@ -283,7 +284,7 @@ const CaseItem = ({ project, setSelectedProject }: { project: BuildingProject, i
             }}
             className="exhibition-btn"
           >
-            {project.pano ? 'ENTER 360° TOUR' : 'VIEW GALLERY'}
+            {project.pano ? t("ENTER 360° TOUR") : t("VIEW GALLERY")}
             <motion.div className="btn-line" style={{ height: '2px', backgroundColor: 'var(--color-text)', width: '0%', transition: 'width 0.6s cubic-bezier(0.16, 1, 0.3, 1)' }} />
           </button>
         </div>
@@ -299,7 +300,7 @@ const Building = () => {
 
   const yHero = useTransform(springScroll, [0, 1], ["0%", "50%"]);
   const opacityHero = useTransform(springScroll, [0, 0.2], [1, 0]);
-  const { content } = useContent();
+  const { content } = usePublicContent();
   const [selectedProject, setSelectedProject] = useState<BuildingProject | null>(null);
   const [activeCategory, setActiveCategory] = useState(content.buildingCategories?.[0] || "New Builds");
 
@@ -325,19 +326,19 @@ const Building = () => {
   return (
     <>
     <Helmet>
-      <title>Sydney Building Renovations | New Home Builds & Extensions | UrbanPro</title>
-      <meta name="description" content="Premium Sydney builder — new homes, renovations, heritage restorations, extensions. Paddington, Bondi, Vaucluse, Surry Hills, Mosman. Full project management, licensed and insured." />
-      <link rel="canonical" href="https://urbanproplumbing.com.au/building-reno" />
-      <meta property="og:title" content="Sydney Building Renovations | New Home Builds & Extensions | UrbanPro" />
-      <meta property="og:description" content="Premium building renovations and new home builds in Sydney. Serving Paddington, Surry Hills, Bondi, Vaucluse and Greater Sydney." />
-      <meta property="og:url" content="https://urbanproplumbing.com.au/building-reno" />
+      <title>{t("Sydney Building Renovations | New Home Builds & Extensions | UrbanPro")}</title>
+      <meta name="description" content={t("Premium Sydney builder — new homes, renovations, heritage restorations, extensions. Paddington, Bondi, Vaucluse, Surry Hills, Mosman. Full project management, licensed and insured.")} />
+      <link rel="canonical" href={pageLanguage() === 'zh' ? groupOrigin + groupPage('/building-reno', 'zh') : 'https://urbanproplumbing.com.au/building-reno'} />
+      <meta property="og:title" content={t("Sydney Building Renovations | New Home Builds & Extensions | UrbanPro")} />
+      <meta property="og:description" content={t("Premium building renovations and new home builds in Sydney. Serving Paddington, Surry Hills, Bondi, Vaucluse and Greater Sydney.")} />
+      <meta property="og:url" content={pageLanguage() === 'zh' ? groupOrigin + groupPage('/building-reno', 'zh') : 'https://urbanproplumbing.com.au/building-reno'} />
       <meta property="og:image" content="https://urbanproplumbing.com.au/images/building-hero.jpg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content="en_AU" />
+      <meta property="og:locale" content={pageLanguage() === 'zh' ? 'zh_CN' : 'en_AU'} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Sydney Building Renovations | New Home Builds | UrbanPro" />
-      <meta name="twitter:description" content="Premium building renovations and new home builds. Paddington, Bondi, Vaucluse — all Sydney." />
+      <meta name="twitter:title" content={t("Sydney Building Renovations | New Home Builds | UrbanPro")} />
+      <meta name="twitter:description" content={t("Premium building renovations and new home builds. Paddington, Bondi, Vaucluse — all Sydney.")} />
       <meta name="twitter:image" content="https://urbanproplumbing.com.au/images/building-hero.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
@@ -379,8 +380,8 @@ const Building = () => {
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 2.5, ease: "easeOut" }}
-            src="images/building-hero.jpg" 
-            alt="Luxury Home" 
+            src="/images/building-hero.jpg"
+            alt={t("Luxury Home")}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </motion.div>
@@ -448,7 +449,7 @@ const Building = () => {
           viewport={{ once: true }}
           style={{ paddingBottom: '3rem' }}
         >
-          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, letterSpacing: '-0.05em', color: 'var(--color-text)', textTransform: 'uppercase', margin: 0 }}>Exhibitions</h2>
+          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, letterSpacing: '-0.05em', color: 'var(--color-text)', textTransform: 'uppercase', margin: 0 }}>{t("Exhibitions")}</h2>
           
           {/* Tabs */}
           <div style={{ display: 'flex', gap: 'clamp(1rem, 3vw, 3rem)', marginTop: '4rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem', flexWrap: 'nowrap' }}>
@@ -498,18 +499,18 @@ const Building = () => {
             height: '100%'
           }}>
             {[
-              'images/building-glass-house.jpg',
-              'images/building-heritage.jpg',
-              'images/building-hero.jpg',
-              'images/building-coastal.jpg',
-              'images/building-extension.jpg',
-              'images/building-acoustic.jpg',
-              'images/building-glass-house.jpg',
-              'images/building-heritage.jpg',
-              'images/building-hero.jpg',
-              'images/building-coastal.jpg',
-              'images/building-extension.jpg',
-              'images/building-acoustic.jpg',
+              '/images/building-glass-house.jpg',
+              '/images/building-heritage.jpg',
+              '/images/building-hero.jpg',
+              '/images/building-coastal.jpg',
+              '/images/building-extension.jpg',
+              '/images/building-acoustic.jpg',
+              '/images/building-glass-house.jpg',
+              '/images/building-heritage.jpg',
+              '/images/building-hero.jpg',
+              '/images/building-coastal.jpg',
+              '/images/building-extension.jpg',
+              '/images/building-acoustic.jpg',
             ].map((src, i) => (
               <div key={i} style={{ height: '100%', width: '40vw', minWidth: '300px', flexShrink: 0, position: 'relative' }}>
                 <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
@@ -524,7 +525,7 @@ const Building = () => {
         {/* Contact CTA — same shape as Plumbing/Electrical */}
         <div style={{
           padding: '6rem 0', textAlign: 'center', position: 'relative',
-          backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.85), rgba(10, 18, 35, 0.92)), url(images/building-cta-bg.jpg)',
+          backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.85), rgba(10, 18, 35, 0.92)), url(/images/building-cta-bg.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}>
@@ -544,24 +545,24 @@ const Building = () => {
               <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
                 {content.building.phone1 && (
                   <a href={`tel:${content.building.phone1}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'white', color: '#0f172a', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    <PhoneCall size={22} /> Call {content.building.phone1Name}
+                    <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.building.phone1Name}
                   </a>
                 )}
                 {content.building.phone2 && (
                   <a href={`tel:${content.building.phone2}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'white', color: '#0f172a', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    <PhoneCall size={22} /> Call {content.building.phone2Name}
+                    <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.building.phone2Name}
                   </a>
                 )}
                 {content.settings.email && (
                   <a href={`mailto:${content.settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                    <Mail size={22} /> Email Us
+                    <Mail size={22} /> {' '}{t("Email Us")}
                   </a>
                 )}
               </div>
               <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
                 <span>ABN: {content.settings.abn}</span>
                 <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-                <span>Contractor Licence NO: {content.settings.licence}</span>
+                <span>{t("Contractor Licence NO:")}{' '}{content.settings.licence}</span>
                 <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
                 {content.settings.email && <span>{content.settings.email}</span>}
               </div>

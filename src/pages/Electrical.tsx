@@ -1,11 +1,12 @@
+import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
-import { useContent } from '../hooks/useContent';
+import { usePublicContent } from '../hooks/usePublicContent';
 import { Icon } from '../icons';
 
 const Electrical = () => {
-  const { content } = useContent();
+  const { content } = usePublicContent();
   const electrical = content.electrical;
   const settings = content.settings;
 
@@ -18,19 +19,19 @@ const Electrical = () => {
   return (
     <>
     <Helmet>
-      <title>Sydney Electrician | 24/7 Emergency Electrical | UrbanPro</title>
-      <meta name="description" content="Licensed master electrician Sydney — residential wiring, switchboard upgrades, lighting, EV chargers, fault diagnostics. 24/7 emergency. Bondi, Surry Hills, Chatswood, Parramatta — all Sydney suburbs." />
-      <link rel="canonical" href="https://urbanproplumbing.com.au/electrical" />
-      <meta property="og:title" content="Sydney Electrician | 24/7 Emergency Electrical | UrbanPro" />
-      <meta property="og:description" content="Licensed master electricians. 24/7 emergency service, upfront pricing, lifetime workmanship guarantee." />
-      <meta property="og:url" content="https://urbanproplumbing.com.au/electrical" />
+      <title>{t("Sydney Electrician | 24/7 Emergency Electrical | UrbanPro")}</title>
+      <meta name="description" content={t("Licensed master electrician Sydney — residential wiring, switchboard upgrades, lighting, EV chargers, fault diagnostics. 24/7 emergency. Bondi, Surry Hills, Chatswood, Parramatta — all Sydney suburbs.")} />
+      <link rel="canonical" href={pageLanguage() === 'zh' ? groupOrigin + groupPage('/electrical', 'zh') : 'https://urbanproplumbing.com.au/electrical'} />
+      <meta property="og:title" content={t("Sydney Electrician | 24/7 Emergency Electrical | UrbanPro")} />
+      <meta property="og:description" content={t("Licensed master electricians. 24/7 emergency service, upfront pricing, lifetime workmanship guarantee.")} />
+      <meta property="og:url" content={pageLanguage() === 'zh' ? groupOrigin + groupPage('/electrical', 'zh') : 'https://urbanproplumbing.com.au/electrical'} />
       <meta property="og:image" content="https://urbanproplumbing.com.au/images/electrical-hero.jpg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content="en_AU" />
+      <meta property="og:locale" content={pageLanguage() === 'zh' ? 'zh_CN' : 'en_AU'} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Sydney Electrician | 24/7 Emergency Electrical | UrbanPro" />
-      <meta name="twitter:description" content="Licensed master electricians. 24/7 emergency, upfront pricing, lifetime guarantee." />
+      <meta name="twitter:title" content={t("Sydney Electrician | 24/7 Emergency Electrical | UrbanPro")} />
+      <meta name="twitter:description" content={t("Licensed master electricians. 24/7 emergency, upfront pricing, lifetime guarantee.")} />
       <meta name="twitter:image" content="https://urbanproplumbing.com.au/images/electrical-hero.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
@@ -49,7 +50,7 @@ const Electrical = () => {
       <section className="hero-section" style={{
         position: 'relative', minHeight: '100svh',
         display: 'flex', flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), url(images/electrical-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), url(/images/electrical-hero.jpg)',
         backgroundSize: 'cover', backgroundPosition: 'center'
       }}>
 
@@ -104,8 +105,8 @@ const Electrical = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                   <span style={{ color: 'var(--color-electrical)', display: 'flex' }}><AlertTriangle size={18} /></span>
                   <div>
-                    <span style={{ fontWeight: 800, fontSize: '0.82rem', color: 'white', display: 'block', letterSpacing: '0.04em' }}>EMERGENCY 24/7</span>
-                    <span style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-muted)', letterSpacing: '0.1em' }}>Quick response for blackouts</span>
+                    <span style={{ fontWeight: 800, fontSize: '0.82rem', color: 'white', display: 'block', letterSpacing: '0.04em' }}>{t("EMERGENCY 24/7")}</span>
+                    <span style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-muted)', letterSpacing: '0.1em' }}>{t("Quick response for blackouts")}</span>
                   </div>
                 </div>
               </div>
@@ -234,7 +235,7 @@ const Electrical = () => {
                 <a key={p.tel} href={`tel:${p.tel}`} className="access-link-elec">
                   <PhoneCall size={17} className="link-icon-elec" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>Call {p.name}</span>
+                    <span>{t("Call")}{' '}{p.name}</span>
                     <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
                   </div>
                 </a>
@@ -243,8 +244,8 @@ const Electrical = () => {
                 <a href={`mailto:${settings.email}`} className="access-link-elec">
                   <Mail size={17} className="link-icon-elec" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>Email Us</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>Instant Response</span>
+                    <span>{t("Email Us")}</span>
+                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{t("Instant Response")}</span>
                   </div>
                 </a>
               )}
@@ -261,7 +262,7 @@ const Electrical = () => {
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
               style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)' }}
             >
-              Our Services
+              {t("Our Services")}
             </motion.h2>
             <div style={{ width: '80px', height: '4px', backgroundColor: 'var(--color-electrical)', margin: '1.5rem auto' }} />
           </div>
@@ -297,11 +298,11 @@ const Electrical = () => {
 
       <section className="section elec-section" style={{
         padding: '6rem 0',
-        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(images/electrical-why-bg.jpg)',
+        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(/images/electrical-why-bg.jpg)',
         backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '800px' }}>
-          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, marginBottom: '3rem', color: 'white' }}>Why Choose UrbanPro Electrical?</h2>
+          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, marginBottom: '3rem', color: 'white' }}>{t("Why Choose UrbanPro Electrical?")}</h2>
           <div className="benefit-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', textAlign: 'left' }}>
             {electrical.benefits.map((benefit, i) => (
               <motion.div
@@ -341,7 +342,7 @@ const Electrical = () => {
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
               </svg>
             </div>
-            <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', margin: 0 }}>Google Reviews</h2>
+            <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', margin: 0 }}>{t("Google Reviews")}</h2>
           </div>
           {(() => {
             const avg = electrical.reviews.length > 0 ? electrical.reviews.reduce((s, rv) => s + (typeof rv.rating === 'number' ? rv.rating : 0), 0) / electrical.reviews.length : 0;
@@ -355,7 +356,7 @@ const Electrical = () => {
               <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.4rem' }}>
                 {[1,2,3,4,5].map(i => <Star key={i} size={22} fill={i <= rounded ? '#FBBC05' : 'none'} color={i <= rounded ? '#FBBC05' : '#475569'} />)}
               </div>
-              <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{electrical.reviewCountLabel || 'Top-rated by our customers'}</div>
+              <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{electrical.reviewCountLabel || t('Top-rated by our customers')}</div>
             </div>
           </div>); })()}
           <div style={{ width: '80px', height: '4px', backgroundColor: 'var(--color-electrical)', margin: '1.5rem auto 0' }} />
@@ -391,7 +392,7 @@ const Electrical = () => {
           <div className="container" style={{ textAlign: 'center' }}>
             <a href={electrical.mapsUrl} target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1rem 2.5rem', border: '2px solid rgba(255,255,255,0.2)', color: 'var(--color-text)', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-              View All Reviews on Google →
+              {t("View All Reviews on Google →")}
             </a>
           </div>
         )}
@@ -410,26 +411,26 @@ const Electrical = () => {
       <section className="elec-section" style={{ padding: '6rem 0', backgroundColor: 'var(--color-bg)', textAlign: 'center' }}>
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <h2 style={{ fontSize: 'var(--font-size-h1)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>Need an Electrician?</h2>
+            <h2 style={{ fontSize: 'var(--font-size-h1)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>{t("Need an Electrician?")}</h2>
             <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-body)', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-              Call us now for fast, upfront service — or send us an email anytime.
+              {t("Call us now for fast, upfront service — or send us an email anytime.")}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
               {phoneLinks.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-electrical)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> Call {p.name}
+                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
                 </a>
               ))}
               {settings.email && (
                 <a href={`mailto:${settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                  <Mail size={22} /> Email Us
+                  <Mail size={22} /> {' '}{t("Email Us")}
                 </a>
               )}
             </div>
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
               <span>ABN: {settings.abn}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              <span>Contractor Licence NO: {settings.licence}</span>
+              <span>{t("Contractor Licence NO:")}{' '}{settings.licence}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
               {settings.email && <span>{settings.email}</span>}
             </div>

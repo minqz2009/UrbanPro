@@ -260,7 +260,7 @@ assert(adminTsx.includes("tabs.add('handyman')"), 'Handyman edits enable the Adm
 assert(adminTsx.indexOf('await saveLocalContent(updated)') < adminTsx.indexOf('await batchCommit(token'),
   'local draft branch precedes the remote save flow');
 assert(githubTs.includes('if (isLocalAdmin()) throw'), 'GitHub requests are independently blocked in local Admin');
-assert(appTsx.includes('href={HANDYMAN_PATH}') && homepage.includes('href={HANDYMAN_PATH}'),
+assert(appTsx.includes('href={handymanPage()}') && homepage.includes('href={handymanPage()}'),
   'Group navigation and card use a direct Handyman URL');
 assert(handymanTsx.includes('fetch(quoteEndpoint') && handymanTsx.includes('Submit quote request'), 'quote form submits directly to the configured receiver');
 assert(handymanEntry.includes('<!--handyman-content-->') && viteConfig.includes('renderToString(createElement(HandymanPage'),

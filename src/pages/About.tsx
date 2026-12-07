@@ -1,9 +1,10 @@
+import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Shield, Clock, CheckCircle, Award, MapPin, PhoneCall } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
-import { useContent } from '../hooks/useContent';
+import { usePublicContent } from '../hooks/usePublicContent';
 
 const ABOUT_SEO = {
   title: 'About UrbanPro | Sydney Plumber, Electrician & Builder',
@@ -14,7 +15,7 @@ const ABOUT_SEO = {
 
 const About = () => {
   const navigate = useNavigate();
-  const { content } = useContent();
+  const { content } = usePublicContent();
 
   const teamSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress: teamScroll } = useScroll({
@@ -33,10 +34,10 @@ const About = () => {
   const stats = content.about.stats;
 
   const values = [
-    { icon: <Shield size={32} />, title: 'Transparency', desc: 'Upfront pricing with no hidden fees. What we quote is what you pay — always.' },
-    { icon: <Clock size={32} />, title: 'Reliability', desc: '24/7 availability with same-day service for emergencies across all of Greater Sydney.' },
-    { icon: <CheckCircle size={32} />, title: 'Quality', desc: 'All work is fully licensed, insured, and backed by our No Fix No Pay guarantee.' },
-    { icon: <Award size={32} />, title: 'Integrity', desc: 'We treat every home like our own and stand behind every single job we complete.' },
+    { icon: <Shield size={32} />, title: t("Transparency"), desc: t("Upfront pricing with no hidden fees. What we quote is what you pay — always.") },
+    { icon: <Clock size={32} />, title: t("Reliability"), desc: t("24/7 availability with same-day service for emergencies across all of Greater Sydney.") },
+    { icon: <CheckCircle size={32} />, title: t("Quality"), desc: t("All work is fully licensed, insured, and backed by our No Fix No Pay guarantee.") },
+    { icon: <Award size={32} />, title: t("Integrity"), desc: t("We treat every home like our own and stand behind every single job we complete.") },
   ];
 
   const team = content.team;
@@ -44,19 +45,19 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>{ABOUT_SEO.title}</title>
-        <meta name="description" content={ABOUT_SEO.description} />
-        <link rel="canonical" href={ABOUT_SEO.canonical} />
-        <meta property="og:title" content={ABOUT_SEO.title} />
-        <meta property="og:description" content={ABOUT_SEO.description} />
-        <meta property="og:url" content={ABOUT_SEO.canonical} />
+        <title>{t(ABOUT_SEO.title)}</title>
+        <meta name="description" content={t(ABOUT_SEO.description)} />
+        <link rel="canonical" href={pageLanguage() === 'zh' ? groupOrigin + groupPage('/about', 'zh') : ABOUT_SEO.canonical} />
+        <meta property="og:title" content={t(ABOUT_SEO.title)} />
+        <meta property="og:description" content={t(ABOUT_SEO.description)} />
+        <meta property="og:url" content={pageLanguage() === 'zh' ? groupOrigin + groupPage('/about', 'zh') : ABOUT_SEO.canonical} />
         <meta property="og:image" content={ABOUT_SEO.image} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:locale" content="en_AU" />
+        <meta property="og:locale" content={pageLanguage() === 'zh' ? 'zh_CN' : 'en_AU'} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={ABOUT_SEO.title} />
-        <meta name="twitter:description" content={ABOUT_SEO.description} />
+        <meta name="twitter:title" content={t(ABOUT_SEO.title)} />
+        <meta name="twitter:description" content={t(ABOUT_SEO.description)} />
         <meta name="twitter:image" content={ABOUT_SEO.image} />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -90,7 +91,7 @@ const About = () => {
       <section style={{
         position: 'relative',
         padding: '10rem 0 8rem',
-        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.88)), url(images/about-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.88)), url(/images/about-hero.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center top',
       }}>
@@ -104,13 +105,13 @@ const About = () => {
               padding: '0.5rem 1.5rem', marginBottom: '2rem',
             }}>
               <MapPin size={16} style={{ color: '#60a5fa' }} />
-              <span style={{ color: 'white', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Sydney, Australia</span>
+              <span style={{ color: 'white', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>{t("Sydney, Australia")}</span>
             </div>
             <h1 style={{ fontSize: 'var(--font-size-h1)', fontWeight: 800, marginBottom: '1.5rem', color: 'white', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-              About <span style={{ color: 'var(--color-plumbing)' }}>Urban</span><span style={{ color: 'var(--color-electrical)' }}>Pro</span>
+              {t("About")}{' '}<span style={{ color: 'var(--color-plumbing)' }}>Urban</span><span style={{ color: 'var(--color-electrical)' }}>Pro</span>
             </h1>
             <p style={{ fontSize: 'var(--font-size-body)', color: 'rgba(255,255,255,0.85)', maxWidth: '650px', margin: '0 auto', lineHeight: 1.7 }}>
-              Sydney's trusted plumbing professionals. Built on transparency, driven by quality, and available when it matters most.
+              {t("Sydney's trusted plumbing professionals. Built on transparency, driven by quality, and available when it matters most.")}
             </p>
           </motion.div>
         </div>
@@ -128,7 +129,7 @@ const About = () => {
             >
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-plumbing)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
                 <div style={{ width: '24px', height: '2px', backgroundColor: 'var(--color-plumbing)' }} />
-                Our Story
+                {t("Our Story")}
               </div>
               <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '2rem', lineHeight: 1.2 }}>
                 {content.about.storyHeading}
@@ -144,7 +145,7 @@ const About = () => {
                   ABN: {content.settings.abn}
                 </div>
                 <div style={{ padding: '0.5rem 1.25rem', backgroundColor: 'rgba(96,165,250,0.08)', border: '1px solid rgba(96,165,250,0.25)', color: 'var(--color-plumbing)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Licence: {content.settings.licence}
+                  {t("Licence:")}{' '}{content.settings.licence}
                 </div>
               </div>
             </motion.div>
@@ -191,7 +192,7 @@ const About = () => {
           style={{
             position: 'absolute',
             inset: '-10% 0',
-            backgroundImage: 'url(images/team-bg.jpg)',
+            backgroundImage: 'url(/images/team-bg.jpg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             y: teamBgY,
@@ -220,7 +221,7 @@ const About = () => {
           >
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-plumbing)', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
               <div style={{ width: '24px', height: '2px', backgroundColor: 'var(--color-plumbing)' }} />
-              The People Behind the Work
+              {t("The People Behind the Work")}
               <div style={{ width: '24px', height: '2px', backgroundColor: 'var(--color-plumbing)' }} />
             </div>
             <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'white', margin: '0 0 1.5rem' }}>{content.about.teamHeading}</h2>
@@ -299,7 +300,7 @@ const About = () => {
       <section style={{ padding: '8rem 0', backgroundColor: 'var(--color-bg)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-            <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>How We Work</h2>
+            <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>{t("How We Work")}</h2>
             <div style={{ width: '80px', height: '4px', backgroundColor: 'var(--color-plumbing)', margin: '0 auto' }} />
           </div>
 
@@ -347,24 +348,24 @@ const About = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 style={{ fontSize: 'var(--font-size-h1)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>
-              Ready to Work with Us?
+              {t("Ready to Work with Us?")}
             </h2>
             <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-body)', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-              Contact Sydney's most trusted plumbing team today.
+              {t("Contact Sydney's most trusted plumbing team today.")}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
               {content.about.phone1 && (
                 <a href={`tel:${content.about.phone1}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-plumbing)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> Call {content.about.phone1Name}
+                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.about.phone1Name}
                 </a>
               )}
               {content.about.phone2 && (
                 <a href={`tel:${content.about.phone2}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-plumbing)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> Call {content.about.phone2Name}
+                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.about.phone2Name}
                 </a>
               )}
               <button onClick={goToCapabilities} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid rgba(255,255,255,0.25)', cursor: 'pointer', fontFamily: 'inherit' }}>
-                Our Capabilities →
+                {t("Our Capabilities →")}
               </button>
             </div>
           </motion.div>

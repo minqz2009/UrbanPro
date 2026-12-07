@@ -1,9 +1,9 @@
+import { groupPage, handymanPage, pageLanguage, translate as t } from './i18n';
 import { useState, useEffect, useRef } from 'react';
 import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, MessageCircle, Send, Mail, Phone } from 'lucide-react';
-import { useContent } from './hooks/useContent';
-import { HANDYMAN_PATH } from './handymanContent';
+import { usePublicContent } from './hooks/usePublicContent';
 
 // Pages
 import Home from './pages/Home';
@@ -74,23 +74,32 @@ const Header = () => {
           </Link>
           
           {/* Desktop Navigation */}
-          <nav className="desktop-nav" style={{ display: 'flex', gap: '3rem', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-            <Link to="/" className="nav-link">Home</Link>
-            <Link to="/building-reno" className="nav-link">Building</Link>
-            <Link to="/plumbing" className="nav-link">Plumbing</Link>
-            <Link to="/electrical" className="nav-link">Electrical</Link>
-            <a href={HANDYMAN_PATH} className="nav-link">Handyman</a>
-            <Link to="/about" className="nav-link">About</Link>
+          <nav className="desktop-nav" style={{ display: 'flex', gap: 'clamp(1rem, 2.6vw, 3rem)', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+            <Link to="/" className="nav-link">{t("Home")}</Link>
+            <Link to="/building-reno" className="nav-link">{t("Building")}</Link>
+            <Link to="/plumbing" className="nav-link">{t("Plumbing")}</Link>
+            <Link to="/electrical" className="nav-link">{t("Electrical")}</Link>
+            <a href={handymanPage()} className="nav-link">{t("Handyman")}</a>
+            <Link to="/about" className="nav-link">{t("About")}</Link>
           </nav>
+
+          <div className="site-header-actions">
+            <a className="language-switch" href={groupPage(path, pageLanguage() === 'zh' ? 'en' : 'zh')}
+              hrefLang={pageLanguage() === 'zh' ? 'en' : 'zh-Hans'} lang={pageLanguage() === 'zh' ? 'en' : 'zh-Hans'}>
+              {pageLanguage() === 'zh' ? 'English' : '中文'}
+            </a>
 
           {/* Mobile Navigation Toggle */}
           <button 
+            aria-label={t(mobileMenuOpen ? 'Close navigation' : 'Open navigation')}
+            aria-expanded={mobileMenuOpen}
             className="mobile-nav-toggle" 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', zIndex: 101, display: 'none' }}
           >
             {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
+          </div>
         </div>
 
         {/* Mobile Dropdown */}
@@ -104,12 +113,12 @@ const Header = () => {
               style={{ position: 'absolute', top: '100%', left: 0, right: 0, backgroundColor: 'rgba(15, 23, 42, 0.98)', borderBottom: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden' }}
             >
               <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '2rem', textAlign: 'center', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-                <Link to="/" className="nav-link" style={{ fontSize: '1rem' }}>Home</Link>
-                <Link to="/building-reno" className="nav-link" style={{ fontSize: '1rem' }}>Building & Reno</Link>
-                <Link to="/plumbing" className="nav-link" style={{ fontSize: '1rem' }}>Plumbing</Link>
-                <Link to="/electrical" className="nav-link" style={{ fontSize: '1rem' }}>Electrical</Link>
-                <a href={HANDYMAN_PATH} className="nav-link" style={{ fontSize: '1rem' }}>Handyman</a>
-                <Link to="/about" className="nav-link" style={{ fontSize: '1rem' }}>About</Link>
+                <Link to="/" className="nav-link" style={{ fontSize: '1rem' }}>{t("Home")}</Link>
+                <Link to="/building-reno" className="nav-link" style={{ fontSize: '1rem' }}>{t("Building & Reno")}</Link>
+                <Link to="/plumbing" className="nav-link" style={{ fontSize: '1rem' }}>{t("Plumbing")}</Link>
+                <Link to="/electrical" className="nav-link" style={{ fontSize: '1rem' }}>{t("Electrical")}</Link>
+                <a href={handymanPage()} className="nav-link" style={{ fontSize: '1rem' }}>{t("Handyman")}</a>
+                <Link to="/about" className="nav-link" style={{ fontSize: '1rem' }}>{t("About")}</Link>
               </div>
             </motion.div>
           )}
@@ -143,7 +152,7 @@ const Header = () => {
 const Footer = () => {
   const location = useLocation();
   const path = location.pathname;
-  const { content } = useContent();
+  const { content } = usePublicContent();
   
   let urbanColor = 'var(--color-text)';
   let proColor = 'var(--color-accent)';
@@ -166,25 +175,25 @@ const Footer = () => {
             <span style={{ color: proColor }}>PRO</span>
           </div>
           <p style={{ color: 'var(--color-text-muted)', maxWidth: '300px', lineHeight: 1.8, fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-            Your trusted architectural, plumbing, and electrical master craftsmen across Greater Sydney.
+            {t("Your trusted architectural, plumbing, and electrical master craftsmen across Greater Sydney.")}
           </p>
           <div style={{ marginTop: '1.5rem', color: 'var(--color-text-muted)', fontSize: '0.85rem', lineHeight: 2 }}>
             <div>UrbanPro Group Pty Ltd</div>
             <div>ABN: {content.settings.abn}</div>
-            <div>Contractor Licence NO: {content.settings.licence}</div>
+            <div>{t("Contractor Licence NO:")}{' '}{content.settings.licence}</div>
           </div>
         </div>
         <div style={{ flex: '1 1 200px' }}>
-          <h4 style={{ color: 'white', marginBottom: '1.5rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Services</h4>
+          <h4 style={{ color: 'white', marginBottom: '1.5rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{t("Services")}</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--color-text-muted)', padding: 0 }}>
-            <li><Link to="/building-reno" style={{ color: 'inherit', textDecoration: 'none' }}>Building & Renovation</Link></li>
-            <li><Link to="/plumbing" style={{ color: 'inherit', textDecoration: 'none' }}>Plumbing Services</Link></li>
-            <li><Link to="/electrical" style={{ color: 'inherit', textDecoration: 'none' }}>Electrical Services</Link></li>
-            <li><a href={HANDYMAN_PATH}>Handyman Services</a></li>
+            <li><Link to="/building-reno" style={{ color: 'inherit', textDecoration: 'none' }}>{t("Building & Renovation")}</Link></li>
+            <li><Link to="/plumbing" style={{ color: 'inherit', textDecoration: 'none' }}>{t("Plumbing Services")}</Link></li>
+            <li><Link to="/electrical" style={{ color: 'inherit', textDecoration: 'none' }}>{t("Electrical Services")}</Link></li>
+            <li><a href={handymanPage()}>{t("Handyman Services")}</a></li>
           </ul>
         </div>
         <div style={{ flex: '1 1 250px' }}>
-          <h4 style={{ color: 'white', marginBottom: '1.5rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Contact</h4>
+          <h4 style={{ color: 'white', marginBottom: '1.5rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{t("Contact")}</h4>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--color-text-muted)', padding: 0 }}>
             {content.settings.phone1 && (
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -208,13 +217,13 @@ const Footer = () => {
         </div>
       </div>
       <div className="container" style={{ marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid var(--color-border)', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
-        &copy; {new Date().getFullYear()} UrbanPro. All rights reserved.
+        &copy; {new Date().getFullYear()}{' '}{t("UrbanPro. All rights reserved.")}
       </div>
       <div className="container" style={{ marginTop: '1.25rem', textAlign: 'center' }}>
         <a href="mailto:MINQZ2009@gmail.com?subject=Website%20Inquiry" style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', textDecoration: 'none', opacity: 0.7, fontWeight: 500 }}
            onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
            onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}>
-          Made by Minqz Studio &mdash; Get a site like this for your business
+          {t("Made by Minqz Studio — Get a site like this for your business")}
         </a>
       </div>
     </footer>
@@ -240,7 +249,7 @@ const AnimatedRoutes = () => {
 const FloatingContact = () => {
   const location = useLocation();
   const path = location.pathname;
-  const { content } = useContent();
+  const { content } = usePublicContent();
 
   // Page-aware theming
   const getTheme = () => {
@@ -263,8 +272,8 @@ const FloatingContact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Enquiry from ${formData.name}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    const subject = encodeURIComponent(`${t('Enquiry from')} ${formData.name}`);
+    const body = encodeURIComponent(`${t('Name')}: ${formData.name}\n${t('Email')}: ${formData.email}\n\n${formData.message}`);
     if (!content.settings.email) return;
     window.open(`mailto:${content.settings.email}?subject=${subject}&body=${body}`);
     setSent(true);
@@ -320,23 +329,23 @@ const FloatingContact = () => {
           >
             {/* Header */}
             <div style={{ padding: '1.5rem 1.5rem 1rem', backgroundColor: theme.headerBg, transition: 'background-color 0.5s ease' }}>
-              <h3 style={{ color: theme.headerText, fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>Send us a message</h3>
-              <p style={{ color: theme.headerSub, fontSize: '0.85rem', margin: '0.5rem 0 0' }}>We'll get back to you promptly</p>
+              <h3 style={{ color: theme.headerText, fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>{t("Send us a message")}</h3>
+              <p style={{ color: theme.headerSub, fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{t("We'll get back to you promptly")}</p>
             </div>
 
             {sent ? (
               <div style={{ padding: '3rem 1.5rem', textAlign: 'center' }}>
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200 }}>
                   <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✓</div>
-                  <p style={{ color: 'var(--color-text)', fontWeight: 700, fontSize: '1.125rem' }}>Message ready!</p>
-                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginTop: '0.5rem' }}>Opening your email client...</p>
+                  <p style={{ color: 'var(--color-text)', fontWeight: 700, fontSize: '1.125rem' }}>{t("Message ready!")}</p>
+                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginTop: '0.5rem' }}>{t("Opening your email client...")}</p>
                 </motion.div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <input
                   type="text"
-                  placeholder="Your name"
+                  placeholder={t("Your name")}
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -352,7 +361,7 @@ const FloatingContact = () => {
                 />
                 <input
                   type="email"
-                  placeholder="Your email"
+                  placeholder={t("Your email")}
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -367,7 +376,7 @@ const FloatingContact = () => {
                   }}
                 />
                 <textarea
-                  placeholder="How can we help?"
+                  placeholder={t("How can we help?")}
                   required
                   rows={4}
                   value={formData.message}
@@ -405,7 +414,7 @@ const FloatingContact = () => {
                     transition: 'background-color 0.5s ease, color 0.5s ease'
                   }}
                 >
-                  <Send size={18} /> Send Message
+                  <Send size={18} /> {' '}{t("Send Message")}
                 </motion.button>
               </form>
             )}

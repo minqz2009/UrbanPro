@@ -1,13 +1,14 @@
+import { groupOrigin, handymanPage, pageLanguage, translate as t } from '../i18n';
 import { useRef, useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Hammer, Droplets, Zap, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useContent } from '../hooks/useContent';
+import { usePublicContent } from '../hooks/usePublicContent';
 import { HANDYMAN_PATH, handymanImage } from '../handymanContent';
 
 const Home = () => {
-  const { content } = useContent();
+  const { content } = usePublicContent();
   const heroRef = useRef(null);
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
@@ -73,28 +74,28 @@ const Home = () => {
 
   const services = [
     {
-      title: "Building & Renovation",
-      description: "Artisan craftsmanship for your dream home. Expert design and impeccable execution from master builders.",
+      title: t("Building & Renovation"),
+      description: t("Artisan craftsmanship for your dream home. Expert design and impeccable execution from master builders."),
       icon: <Hammer size={40} className="text-text" />,
       link: "/building-reno",
       color: "var(--color-text)",
-      image: "images/building-glass-house.jpg"
+      image: "/images/building-glass-house.jpg"
     },
     {
-      title: "Plumbing Services",
-      description: "Fast, reliable plumbing solutions. 24/7 emergencies. Upfront pricing and guaranteed fixes.",
+      title: t("Plumbing Services"),
+      description: t("Fast, reliable plumbing solutions. 24/7 emergencies. Upfront pricing and guaranteed fixes."),
       icon: <Droplets size={40} style={{ color: '#3b82f6' }} />,
       link: "/plumbing",
       color: "#3b82f6",
-      image: "images/plumbing-hero.jpg"
+      image: "/images/plumbing-hero.jpg"
     },
     {
-      title: "Electrical Services",
-      description: "Safe, efficient electrical work for residential and commercial properties. Licensed Master Electricians.",
+      title: t("Electrical Services"),
+      description: t("Safe, efficient electrical work for residential and commercial properties. Licensed Master Electricians."),
       icon: <Zap size={40} style={{ color: 'var(--color-electrical)' }} />,
       link: "/electrical",
       color: "var(--color-electrical)",
-      image: "images/electrical-card.jpg"
+      image: "/images/electrical-card.jpg"
     },
     {
       title: content.handyman.name,
@@ -109,17 +110,17 @@ const Home = () => {
   return (
     <>
     <Helmet>
-      <title>UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman</title>
-      <meta name="description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
-      <link rel="canonical" href="https://urbanprogroup.com.au/" />
-      <meta property="og:title" content="UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman" />
-      <meta property="og:description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
-      <meta property="og:url" content="https://urbanprogroup.com.au/" />
+      <title>{t("UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman")}</title>
+      <meta name="description" content={t("UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance.")} />
+      <link rel="canonical" href={groupOrigin + (pageLanguage() === 'zh' ? '/zh/' : '/')} />
+      <meta property="og:title" content={t("UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman")} />
+      <meta property="og:description" content={t("UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance.")} />
+      <meta property="og:url" content={groupOrigin + (pageLanguage() === 'zh' ? '/zh/' : '/')} />
       <meta property="og:image" content="https://urbanprogroup.com.au/images/home-hero.jpg" />
-      <meta property="og:locale" content="en_AU" />
+      <meta property="og:locale" content={pageLanguage() === 'zh' ? 'zh_CN' : 'en_AU'} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman" />
-      <meta name="twitter:description" content="UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance." />
+      <meta name="twitter:title" content={t("UrbanPro Group | Sydney Building, Plumbing, Electrical & Handyman")} />
+      <meta name="twitter:description" content={t("UrbanPro Group provides building and renovation, plumbing, electrical, and handyman services. Contact our Sydney team for home repairs and property maintenance.")} />
       <meta name="twitter:image" content="https://urbanprogroup.com.au/images/home-hero.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
@@ -169,7 +170,7 @@ const Home = () => {
               scale: bgScale,
               position: 'absolute',
               inset: '-10%',
-              backgroundImage: 'url(images/home-hero.jpg)',
+              backgroundImage: 'url(/images/home-hero.jpg)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               zIndex: 0,
@@ -197,12 +198,12 @@ const Home = () => {
             <motion.div variants={itemVariants}>
               <h1 className="group-hero-heading">
                 <span>
-                  <Link to="/building-reno">Build.</Link>
-                  <Link to="/plumbing" style={{ color: '#3c93ff' }}>Plumb.</Link>
+                  <Link to="/building-reno">{t("Build.")}</Link>
+                  <Link to="/plumbing" style={{ color: '#3c93ff' }}>{t("Plumb.")}</Link>
                 </span>
                 <span>
-                  <Link to="/electrical" style={{ color: 'var(--color-electrical)' }}>Power.</Link>
-                  <a href={HANDYMAN_PATH} aria-label="Maintain with UrbanPro Handyman" style={{ color: 'var(--color-handyman)' }}>Maintain.</a>
+                  <Link to="/electrical" style={{ color: 'var(--color-electrical)' }}>{t("Power.")}</Link>
+                  <a href={handymanPage()} aria-label={t("Maintain with UrbanPro Handyman")} style={{ color: 'var(--color-handyman)' }}>{t("Maintain.")}</a>
                 </span>
               </h1>
               <style>{`
@@ -225,11 +226,11 @@ const Home = () => {
 
             <motion.div variants={itemVariants} style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: 'clamp(2rem, 4vh, 4rem)' }}>
               <a href="#services" onClick={(e) => { e.preventDefault(); const el = document.getElementById('services'); if (el) { const top = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top, behavior: 'smooth' }); } }} style={{ padding: '1.1rem 3rem', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, backgroundColor: 'white', color: '#0f172a', textDecoration: 'none', transition: 'all 0.3s ease', cursor: 'pointer' }}>
-                Explore Services
+                {t("Explore Services")}
               </a>
               {content.settings.email && (
               <a href={`mailto:${content.settings.email}`} style={{ padding: '1.1rem 3rem', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, backgroundColor: 'transparent', color: 'white', textDecoration: 'none', border: '1px solid rgba(255,255,255,0.3)', transition: 'all 0.3s ease' }}>
-                Get in Touch
+                {t("Get in Touch")}
               </a>
               )}
             </motion.div>
@@ -238,7 +239,7 @@ const Home = () => {
               {['Licensed Professionals', 'Fully Insured', 'Satisfaction Guaranteed'].map((text, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'rgba(255,255,255,0.55)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   <CheckCircle2 size={15} />
-                  {text}
+                  {t(text)}
                 </div>
               ))}
             </motion.div>
@@ -350,7 +351,7 @@ const Home = () => {
                       {service.description}
                     </p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: service.color, fontWeight: 700, marginTop: 'auto', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                      Learn More <ArrowRight size={20} style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-arrow" />
+                      {t("Learn More")}{' '}<ArrowRight size={20} style={{ transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' }} className="service-arrow" />
                     </div>
                   </div>
                 </div>
@@ -365,7 +366,7 @@ const Home = () => {
                 className="service-card-wrapper"
               >
                 {isHandyman
-                  ? <a href={HANDYMAN_PATH} style={linkStyle}>{card}</a>
+                  ? <a href={handymanPage()} style={linkStyle}>{card}</a>
                   : <Link to={service.link} style={linkStyle}>{card}</Link>}
                 <style>{`
                   .service-card:hover .service-img {

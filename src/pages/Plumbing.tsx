@@ -1,15 +1,16 @@
+import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
-import { useContent } from '../hooks/useContent';
+import { usePublicContent } from '../hooks/usePublicContent';
 import { Icon } from '../icons';
 
 const Plumbing = () => {
-  const { content } = useContent();
+  const { content } = usePublicContent();
   const plumbing = content.plumbing;
   const settings = content.settings;
 
-  const emergencyInfo = { text: 'EMERGENCY 24/7', subtext: 'Covering all Sydney area' };
+  const emergencyInfo = { text: t("EMERGENCY 24/7"), subtext: t("Covering all Sydney area") };
 
   const formatPhone = (p: string) => p.replace('+61', '+61 ').replace(/(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
 
@@ -21,19 +22,19 @@ const Plumbing = () => {
   return (
     <>
     <Helmet>
-      <title>Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro</title>
-      <meta name="description" content="Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning, no fix no pay. Bondi, Paddington, Surry Hills, Mosman, Chatswood, Parramatta — all Greater Sydney." />
-      <link rel="canonical" href="https://urbanproplumbing.com.au/plumbing" />
-      <meta property="og:title" content="Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro" />
-      <meta property="og:description" content="Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning, no fix no pay." />
-      <meta property="og:url" content="https://urbanproplumbing.com.au/plumbing" />
+      <title>{t("Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro")}</title>
+      <meta name="description" content={t("Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning, no fix no pay. Bondi, Paddington, Surry Hills, Mosman, Chatswood, Parramatta — all Greater Sydney.")} />
+      <link rel="canonical" href={pageLanguage() === 'zh' ? groupOrigin + groupPage('/plumbing', 'zh') : 'https://urbanproplumbing.com.au/plumbing'} />
+      <meta property="og:title" content={t("Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro")} />
+      <meta property="og:description" content={t("Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning, no fix no pay.")} />
+      <meta property="og:url" content={pageLanguage() === 'zh' ? groupOrigin + groupPage('/plumbing', 'zh') : 'https://urbanproplumbing.com.au/plumbing'} />
       <meta property="og:image" content="https://urbanproplumbing.com.au/images/plumbing-hero.jpg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content="en_AU" />
+      <meta property="og:locale" content={pageLanguage() === 'zh' ? 'zh_CN' : 'en_AU'} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro" />
-      <meta name="twitter:description" content="Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning." />
+      <meta name="twitter:title" content={t("Sydney Plumber | 24/7 Emergency Plumbing | UrbanPro")} />
+      <meta name="twitter:description" content={t("Licensed Sydney plumber available 24/7. No call-out fee, $250 fixed drain cleaning.")} />
       <meta name="twitter:image" content="https://urbanproplumbing.com.au/images/plumbing-hero.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
@@ -58,7 +59,7 @@ const Plumbing = () => {
         minHeight: '100svh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(17, 26, 46, 0.55), rgba(17, 26, 46, 0.88)), url(images/plumbing-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(17, 26, 46, 0.55), rgba(17, 26, 46, 0.88)), url(/images/plumbing-hero.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}>
@@ -250,7 +251,7 @@ const Plumbing = () => {
                 <a key={p.tel} href={`tel:${p.tel}`} className="access-link">
                   <PhoneCall size={17} className="link-icon" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>Call {p.name}</span>
+                    <span>{t("Call")}{' '}{p.name}</span>
                     <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
                   </div>
                 </a>
@@ -259,8 +260,8 @@ const Plumbing = () => {
                 <a href={`mailto:${settings.email}`} className="access-link">
                   <Mail size={17} className="link-icon" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>Email Us</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>Instant Response</span>
+                    <span>{t("Email Us")}</span>
+                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{t("Instant Response")}</span>
                   </div>
                 </a>
               )}
@@ -278,7 +279,7 @@ const Plumbing = () => {
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
               style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)' }}
             >
-              Here's how our plumbers can help
+              {t("Here's how our plumbers can help")}
             </motion.h2>
             <div style={{ width: '80px', height: '4px', backgroundColor: 'var(--color-plumbing)', margin: '1.5rem auto' }} />
           </div>
@@ -315,12 +316,12 @@ const Plumbing = () => {
 
       <section className="section plumbing-section" style={{
         padding: '6rem 0',
-        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(images/plumbing-sydney-bg.jpg)',
+        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(/images/plumbing-sydney-bg.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '800px' }}>
-          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, marginBottom: '3rem', color: 'white' }}>Serving Greater Sydney Since 2015</h2>
+          <h2 style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, marginBottom: '3rem', color: 'white' }}>{t("Serving Greater Sydney Since 2015")}</h2>
           <div className="benefit-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', textAlign: 'left' }}>
             {plumbing.benefits.map((benefit, i) => (
               <motion.div
@@ -364,7 +365,7 @@ const Plumbing = () => {
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
               style={{ fontSize: 'var(--font-size-h2)', fontWeight: 800, color: 'var(--color-text)', margin: 0 }}
             >
-              Google Reviews
+              {t("Google Reviews")}
             </motion.h2>
           </div>
           {(() => {
@@ -379,7 +380,7 @@ const Plumbing = () => {
               <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.4rem' }}>
                 {[1,2,3,4,5].map(i => <Star key={i} size={22} fill={i <= rounded ? '#FBBC05' : 'none'} color={i <= rounded ? '#FBBC05' : '#475569'} />)}
               </div>
-              <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{plumbing.reviewCountLabel || 'Top-rated by our customers'}</div>
+              <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{plumbing.reviewCountLabel || t('Top-rated by our customers')}</div>
             </div>
           </div>); })()}
           <div style={{ width: '80px', height: '4px', backgroundColor: 'var(--color-plumbing)', margin: '1.5rem auto 0' }} />
@@ -439,7 +440,7 @@ const Plumbing = () => {
                 textTransform: 'uppercase', letterSpacing: '0.1em',
               }}
             >
-              View All Reviews on Google →
+              {t("View All Reviews on Google →")}
             </a>
           </div>
         )}
@@ -473,26 +474,26 @@ const Plumbing = () => {
       <section className="plumbing-section" style={{ padding: '6rem 0', backgroundColor: 'var(--color-plumbing-bg)', textAlign: 'center' }}>
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>Need a Plumber?</h2>
+            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>{t("Need a Plumber?")}</h2>
             <p style={{ color: 'var(--color-text-muted)', fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-              Call us now for fast, upfront service — or send us an email anytime.
+              {t("Call us now for fast, upfront service — or send us an email anytime.")}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
               {phoneLinks.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-plumbing)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> Call {p.name}
+                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
                 </a>
               ))}
               {settings.email && (
                 <a href={`mailto:${settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                  <Mail size={22} /> Email Us
+                  <Mail size={22} /> {' '}{t("Email Us")}
                 </a>
               )}
             </div>
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
               <span>ABN: {settings.abn}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              <span>Contractor Licence NO: {settings.licence}</span>
+              <span>{t("Contractor Licence NO:")}{' '}{settings.licence}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
               {settings.email && <span>{settings.email}</span>}
             </div>
