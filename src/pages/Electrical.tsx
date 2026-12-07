@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
+import { ServiceHeroPhoto } from '../components/ServiceMotion';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
@@ -59,27 +60,26 @@ const Electrical = () => {
         color: 'var(--color-text)',
       } as CSSProperties}
     >
-      <section className="hero-section" style={{
+      <section className="hero-section service-hero" style={{
         position: 'relative', minHeight: '100svh',
         display: 'flex', flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(21, 17, 10, 0.43), rgba(21, 17, 10, 0.67)), url(/images/electrical-hero.jpg)',
-        backgroundSize: 'cover', backgroundPosition: 'center'
-      }}>
+        '--service-hero-overlay': 'linear-gradient(rgba(21, 17, 10, 0.43), rgba(21, 17, 10, 0.67))',
+      } as CSSProperties}>
+        <ServiceHeroPhoto src="/images/electrical-hero.jpg" />
 
         <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
           <div className="container hero-container" style={{ textAlign: 'center', position: 'relative', zIndex: 2, width: '100%', padding: '7rem 1rem 2rem' }}>
-            <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }}>
-              <h1 className="hero-title" style={{ fontSize: 'calc(var(--font-size-h1) * 0.85)', fontWeight: 800, marginBottom: '1rem', color: 'white', letterSpacing: '-0.02em' }}>
+            <div>
+              <h1 data-hero-step="1" className="hero-title" style={{ fontSize: 'calc(var(--font-size-h1) * 0.85)', fontWeight: 800, marginBottom: '1rem', color: 'white', letterSpacing: '-0.02em' }}>
                 {electrical.heroHeading}
               </h1>
-              <p className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
+              <p data-hero-step="2" className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
                 {electrical.heroSubtitle}
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }}
-              className="guarantees-wrapper" style={{ maxWidth: '75%', margin: '0 auto', width: '100%' }}
+            <div
+              data-hero-step="3" className="guarantees-wrapper" style={{ maxWidth: '75%', margin: '0 auto', width: '100%' }}
             >
               <div
                 className="guarantees-box"
@@ -120,11 +120,11 @@ const Electrical = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
-        <div className="elec-cmd-bar" style={{
+        <div data-hero-step="4" className="elec-cmd-bar" style={{
           background: '#f0bd4f',
           borderTop: '2px solid var(--color-electrical)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,

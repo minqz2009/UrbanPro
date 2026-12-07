@@ -7,6 +7,7 @@ import { HANDYMAN_LINKS, handymanImage } from '../handymanContent';
 import type { HandymanContent } from '../handymanContent';
 import { Icon } from '../icons';
 import { hasQuoteContact, sendQuoteRequest } from '../services/quotes';
+import { quoteReveal, ServiceHeroPhoto } from '../components/ServiceMotion';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -131,23 +132,22 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
       </header>
 
       <main id="top">
-        <section className="hm-hero" aria-labelledby="hm-title">
-          <img className="hm-hero-image" src={handymanImage(content.heroImage)} alt="" fetchPriority="high" />
+        <section className="hm-hero service-hero" aria-labelledby="hm-title">
+          <ServiceHeroPhoto src={handymanImage(content.heroImage)} position="center 54%" />
           <div className="container hm-hero-layout">
-            <motion.div className="hm-hero-copy" initial={animate ? { opacity: 0, y: 24 } : false}
-              animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }}>
-              <h1 id="hm-title">
+            <div className="hm-hero-copy">
+              <h1 id="hm-title" data-hero-step="1">
                 {headingParts.map((part, index) =>
                   index % 2 ? <span key={index}>{language === 'zh' ? part : 'Handyman'}</span> : part
                 )}
               </h1>
-              {content.heroSlogan && <p className="hm-hero-slogan">{content.heroSlogan}</p>}
-              <p>{content.heroSubtitle}</p>
-              <div className="hm-actions">
+              {content.heroSlogan && <p className="hm-hero-slogan" data-hero-step="2">{content.heroSlogan}</p>}
+              <p data-hero-step="3">{content.heroSubtitle}</p>
+              <div className="hm-actions" data-hero-step="4">
                 <a className="hm-button" href="#contact">{content.quoteLabel}<ArrowRight size={18} /></a>
                 <a className="hm-button hm-secondary" href={callLink}><Phone size={18} /> {' '}{t("Call")}{' '}{content.phone}</a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -208,7 +208,7 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
               </h2>
             </div>
           ) : <div className="hm-section container hm-contact">
-            <motion.div {...reveal}>
+            <motion.div {...quoteReveal(animate)}>
               <h2>{content.contactHeading}</h2>
               <p>{content.contactSubtitle === t("Tell us what needs fixing and where you’re based. We’ll call you to discuss the job.")
                 ? t("Tell us what needs fixing and where you’re based. We’ll get in touch to discuss the job.")
@@ -219,7 +219,7 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
                 <a href={`mailto:${content.email}`}><Mail size={18} />{content.email}</a>
               </div>
             </motion.div>
-            {quoteEndpoint ? <motion.form className="hm-form" onSubmit={requestQuote} aria-busy={quoteStatus === 'sending'} {...reveal}>
+            {quoteEndpoint ? <motion.form className="hm-form" onSubmit={requestQuote} aria-busy={quoteStatus === 'sending'} {...quoteReveal(animate, 0.18)}>
               <label>{t("Name")}<input name="name" maxLength={100} autoComplete="name" placeholder={t("Your name")} /></label>
               <label>{t("Phone number")}<input name="phone" maxLength={32} autoComplete="tel" type="tel" placeholder={t("e.g. 0400 123 456")} aria-describedby="hm-contact-rule" /></label>
               <label>{t("Suburb")}<input name="suburb" maxLength={100} autoComplete="address-level2" placeholder={t("Your suburb")} required /></label>

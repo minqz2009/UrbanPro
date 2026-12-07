@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
+import { ServiceHeroPhoto } from '../components/ServiceMotion';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
@@ -67,29 +68,28 @@ const Plumbing = () => {
       } as CSSProperties}
     >
       {/* Hero */}
-      <section className="hero-section" style={{
+      <section className="hero-section service-hero" style={{
         position: 'relative',
         minHeight: '100svh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(11, 15, 23, 0.35), rgba(11, 15, 23, 0.69)), url(/images/plumbing-hero.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
+        '--service-hero-overlay': 'linear-gradient(rgba(11, 15, 23, 0.35), rgba(11, 15, 23, 0.69))',
+      } as CSSProperties}>
+        <ServiceHeroPhoto src="/images/plumbing-hero.jpg" />
 
         <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
           <div className="container hero-container" style={{ textAlign: 'center', position: 'relative', zIndex: 2, width: '100%', padding: '7rem 1rem 2rem' }}>
             <div>
-              <h1 className="hero-title" style={{ fontSize: 'calc(var(--font-size-h1) * 0.85)', fontWeight: 800, marginBottom: '1rem', color: 'white', letterSpacing: '-0.02em' }}>
+              <h1 data-hero-step="1" className="hero-title" style={{ fontSize: 'calc(var(--font-size-h1) * 0.85)', fontWeight: 800, marginBottom: '1rem', color: 'white', letterSpacing: '-0.02em' }}>
                 {plumbing.heroHeading}
               </h1>
-              <p className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'white', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
+              <p data-hero-step="2" className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'white', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
                 {plumbing.heroSubtitle}
               </p>
             </div>
 
             <div
-              className="guarantees-wrapper"
+              data-hero-step="3" className="guarantees-wrapper"
               style={{ maxWidth: '75%', margin: '0 auto', width: '100%' }}
             >
               <div
@@ -136,7 +136,7 @@ const Plumbing = () => {
         </div>
 
         {/* Command Center */}
-        <div className="plumb-cmd-bar" style={{
+        <div data-hero-step="4" className="plumb-cmd-bar" style={{
           background: 'var(--plumbing-wash)',
           borderTop: '2px solid var(--color-plumbing)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,
