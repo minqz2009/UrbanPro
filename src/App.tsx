@@ -2,9 +2,11 @@ import { groupPage, handymanPage, pageLanguage, translate as t } from './i18n';
 import { useState, useEffect, useRef } from 'react';
 import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, MessageCircle, Send, Mail, Phone } from 'lucide-react';
+import { Menu, X, ClipboardList, Mail, Phone } from 'lucide-react';
 import type { SiteContent } from './hooks/useContent';
 import { usePublicContent } from './hooks/usePublicContent';
+import { scrollToServiceQuote } from './components/ServiceQuoteForm';
+import { formatAustralianPhone } from './services/contactPhone';
 
 // Pages
 import Home from './pages/Home';
@@ -206,13 +208,13 @@ const Footer = () => {
             {content.settings.phone1 && (
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Phone size={16} style={{ flexShrink: 0, color: (path === '/plumbing' || path === '/about') ? 'var(--color-plumbing)' : 'var(--color-accent)' }} />
-                <a href={`tel:${content.settings.phone1}`} style={{ color: 'inherit', textDecoration: 'none' }}>{content.settings.phone1} ({content.settings.phone1Name})</a>
+                <a href={`tel:${content.settings.phone1}`} style={{ color: 'inherit', textDecoration: 'none' }}>{formatAustralianPhone(content.settings.phone1)} ({content.settings.phone1Name})</a>
               </li>
             )}
             {content.settings.phone2 && (
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Phone size={16} style={{ flexShrink: 0, color: (path === '/plumbing' || path === '/about') ? 'var(--color-plumbing)' : 'var(--color-accent)' }} />
-                <a href={`tel:${content.settings.phone2}`} style={{ color: 'inherit', textDecoration: 'none' }}>{content.settings.phone2} ({content.settings.phone2Name})</a>
+                <a href={`tel:${content.settings.phone2}`} style={{ color: 'inherit', textDecoration: 'none' }}>{formatAustralianPhone(content.settings.phone2)} ({content.settings.phone2Name})</a>
               </li>
             )}
             {email && (
@@ -254,186 +256,79 @@ const AnimatedRoutes = () => {
   );
 };
 
+const quoteRoutes = [
+  { path: '/building-reno', label: 'Building' },
+  { path: '/plumbing', label: 'Plumbing' },
+  { path: '/electrical', label: 'Electrical' },
+];
+
 const FloatingContact = () => {
-  const location = useLocation();
-  const path = location.pathname;
+  const { pathname } = useLocation();
   const { content } = usePublicContent();
-
-  const email = contactEmail(content, path);
-
-  // Page-aware theming
-  const getTheme = () => {
-    if (path === '/building-reno') return { accent: '#ffffff', text: '#0f172a', headerBg: '#151e2d', headerText: 'white', headerSub: 'rgba(255,255,255,0.8)', btnBg: '#ffffff', btnText: '#0f172a' };
-    if (path === '/electrical') return { accent: 'var(--color-electrical)', text: 'var(--color-bg)', headerBg: '#facc15', headerText: 'var(--color-bg)', headerSub: 'rgba(15,23,42,0.7)', btnBg: 'var(--color-electrical)', btnText: 'var(--color-bg)' };
-    if (path === '/plumbing' || path === '/about') return { accent: 'var(--color-plumbing)', text: 'white', headerBg: '#1e3a8a', headerText: 'white', headerSub: 'rgba(255,255,255,0.8)', btnBg: 'var(--color-plumbing)', btnText: 'white' };
-    // Home Page: Blue Top, Yellow Button
-    return { accent: 'white', text: 'var(--color-bg)', headerBg: 'var(--color-plumbing)', headerText: 'white', headerSub: 'rgba(255,255,255,0.8)', btnBg: 'var(--color-electrical)', btnText: 'var(--color-bg)' };
-  };
-  const theme = getTheme();
-
   const [isOpen, setIsOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => { if (resetTimer.current) clearTimeout(resetTimer.current); };
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subjectPrefix = path === '/electrical' ? 'Electrical enquiry from' : t('Enquiry from');
-    const subject = encodeURIComponent(`${subjectPrefix} ${formData.name}`);
-    const body = encodeURIComponent(`${t('Name')}: ${formData.name}\n${t('Email')}: ${formData.email}\n\n${formData.message}`);
-    window.open(`mailto:${email}?subject=${subject}&body=${body}`);
-    setSent(true);
-    resetTimer.current = setTimeout(() => { setSent(false); setIsOpen(false); setFormData({ name: '', email: '', message: '' }); }, 3000);
+  const [chooseService, setChooseService] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const hasQuoteSection = quoteRoutes.some(route => route.path === pathname);
+  const contacts = {
+    '/building-reno': content.building,
+    '/plumbing': content.plumbing,
+    '/electrical': content.electrical,
+    '/about': content.about,
   };
+  const pageContact = contacts[pathname as keyof typeof contacts];
+  const phone = pageContact?.phone1 || pageContact?.phone2 || content.settings.phone1 || content.settings.phone2 || '';
 
-  if (!email) return null;
+  function close() {
+    setIsOpen(false);
+    setChooseService(false);
+  }
+
+  function requestQuote() {
+    if (hasQuoteSection) {
+      close();
+      scrollToServiceQuote();
+    } else {
+      setChooseService(true);
+    }
+  }
 
   return (
-    <>
-      {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        style={{
-          position: 'fixed',
-          bottom: '2rem',
-          right: '2rem',
-          width: '60px',
-          height: '60px',
-          backgroundColor: theme.accent,
-          color: theme.text,
-          border: 'none',
-          borderRadius: 0,
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 999,
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.4)',
-          transition: 'background-color 0.5s ease, box-shadow 0.5s ease, color 0.5s ease'
-        }}
-      >
-        {isOpen ? <X size={26} /> : <MessageCircle size={26} />}
+    <div className="floating-contact" data-electrical={pathname === '/electrical' || undefined}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !isOpen) return;
+        close();
+        toggle.current?.focus();
+      }}>
+      <button type="button" ref={toggle} className="floating-contact-toggle"
+        aria-label={t(isOpen ? "Close contact options" : "Contact options")}
+        aria-expanded={isOpen} aria-controls={isOpen ? 'floating-contact-options' : undefined}
+        onClick={() => isOpen ? close() : setIsOpen(true)}>
+        {isOpen ? <X size={23} aria-hidden="true" /> : <Phone size={23} aria-hidden="true" />}
       </button>
-
-      {/* Popup Form */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              position: 'fixed',
-              bottom: '6rem',
-              right: '2rem',
-              width: '360px',
-              maxWidth: 'calc(100vw - 2rem)',
-              backgroundColor: 'var(--color-surface)',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.6)',
-              zIndex: 998,
-              overflow: 'hidden'
-            }}
-          >
-            {/* Header */}
-            <div style={{ padding: '1.5rem 1.5rem 1rem', backgroundColor: theme.headerBg, transition: 'background-color 0.5s ease' }}>
-              <h3 style={{ color: theme.headerText, fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>{t("Send us a message")}</h3>
-              <p style={{ color: theme.headerSub, fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{t("We'll get back to you promptly")}</p>
+      {isOpen && (
+        <div id="floating-contact-options" className="floating-contact-options" role="region" aria-label={t("Contact options")}>
+          {phone && (
+            <a className="floating-contact-action" href={`tel:${phone.replace(/\s/g, '')}`}>
+              <Phone size={19} aria-hidden="true" />
+              <span>{t("Call us")} <small>{formatAustralianPhone(phone)}</small></span>
+            </a>
+          )}
+          <button type="button" className="floating-contact-action floating-contact-quote"
+            aria-expanded={hasQuoteSection ? undefined : chooseService} onClick={requestQuote}>
+            <ClipboardList size={19} aria-hidden="true" />
+            {t("Send Us a Quote")}
+          </button>
+          {chooseService && (
+            <div className="floating-contact-services">
+              {quoteRoutes.map(route => (
+                <Link key={route.path} to={route.path} state={{ quoteRequested: true }}>{t(route.label)}</Link>
+              ))}
+              <a href={handymanPage() + '#contact'}>{t("Handyman")}</a>
             </div>
-
-            {sent ? (
-              <div style={{ padding: '3rem 1.5rem', textAlign: 'center' }}>
-                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200 }}>
-                  <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✓</div>
-                  <p style={{ color: 'var(--color-text)', fontWeight: 700, fontSize: '1.125rem' }}>{t("Message ready!")}</p>
-                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', marginTop: '0.5rem' }}>{t("Opening your email client...")}</p>
-                </motion.div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <input
-                  type="text"
-                  placeholder={t("Your name")}
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    backgroundColor: 'var(--color-bg)',
-                    color: 'var(--color-text)',
-                    border: 'none',
-                    outline: 'none',
-                    fontSize: '0.95rem',
-                    fontFamily: 'inherit'
-                  }}
-                />
-                <input
-                  type="email"
-                  placeholder={t("Your email")}
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    backgroundColor: 'var(--color-bg)',
-                    color: 'var(--color-text)',
-                    border: 'none',
-                    outline: 'none',
-                    fontSize: '0.95rem',
-                    fontFamily: 'inherit'
-                  }}
-                />
-                <textarea
-                  placeholder={t("How can we help?")}
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    backgroundColor: 'var(--color-bg)',
-                    color: 'var(--color-text)',
-                    border: 'none',
-                    outline: 'none',
-                    fontSize: '0.95rem',
-                    fontFamily: 'inherit',
-                    resize: 'vertical'
-                  }}
-                />
-                <motion.button
-                  type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  style={{
-                    padding: '0.85rem',
-                    backgroundColor: theme.btnBg,
-                    color: theme.btnText,
-                    border: 'none',
-                    fontWeight: 700,
-                    fontSize: '1rem',
-                    fontFamily: 'inherit',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.5rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    transition: 'background-color 0.5s ease, color 0.5s ease'
-                  }}
-                >
-                  <Send size={18} /> {' '}{t("Send Message")}
-                </motion.button>
-              </form>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </div>
+      )}
+    </div>
   );
 };
 
@@ -448,7 +343,7 @@ const SiteLayout = () => {
         <AnimatedRoutes />
       </main>
       <Footer />
-      <FloatingContact />
+      <FloatingContact key={location.pathname} />
     </div>
   );
 };
