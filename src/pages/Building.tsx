@@ -1,11 +1,11 @@
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
-import { ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform, AnimatePresence, useSpring } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, Layout, PhoneCall, Mail } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
 import type { BuildingProject } from '../hooks/useContent';
+import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
 
 // ─── Project Detail Modal ──────────────────────────────────────────────────────
 
@@ -559,8 +559,8 @@ const Building = () => {
                     <Mail size={22} /> {' '}{t("Email Us")}
                   </a>
                 )}
+                <ServiceQuoteButton />
               </div>
-              <ServiceQuoteForm service="Building" />
               <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
                 <span>ABN: {content.settings.abn}</span>
                 <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
@@ -570,6 +570,8 @@ const Building = () => {
           </div>
         </div>
       </section>
+
+      <ServiceQuoteForm service="Building" />
 
       {/* Project Detail Modal */}
       <AnimatePresence>

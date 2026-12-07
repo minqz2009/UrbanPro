@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
-import { ServiceQuoteForm } from '../components/ServiceQuoteForm';
+import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
@@ -54,11 +54,13 @@ const Plumbing = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       style={{
-        '--color-bg': '#182640',
-        '--color-plumbing-bg': '#1c2e4a',
-        '--color-surface': '#293e5b',
-        '--color-border': '#49607f',
-        '--color-text-muted': '#adbed6',
+        '--color-bg': '#171f2d',
+        '--color-plumbing-bg': '#1b2535',
+        '--color-surface': '#253348',
+        '--color-border': '#495970',
+        '--color-text': '#ffffff',
+        '--color-text-muted': '#e1e8f1',
+        '--color-plumbing-steel': '#e4ebf4',
         backgroundColor: 'var(--color-plumbing-bg)',
         color: 'var(--color-text)',
       } as CSSProperties}
@@ -69,26 +71,23 @@ const Plumbing = () => {
         minHeight: '100svh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(27, 45, 74, 0.48), rgba(27, 45, 74, 0.83)), url(/images/plumbing-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(11, 15, 23, 0.35), rgba(11, 15, 23, 0.69)), url(/images/plumbing-hero.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}>
 
         <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
           <div className="container hero-container" style={{ textAlign: 'center', position: 'relative', zIndex: 2, width: '100%', padding: '7rem 1rem 2rem' }}>
-            <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }}>
+            <div>
               <h1 className="hero-title" style={{ fontSize: 'calc(var(--font-size-h1) * 0.85)', fontWeight: 800, marginBottom: '1rem', color: 'white', letterSpacing: '-0.02em' }}>
                 {plumbing.heroHeading}
               </h1>
-              <p className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
+              <p className="hero-desc" style={{ fontSize: 'calc(var(--font-size-body) * 0.85)', color: 'white', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
                 {plumbing.heroSubtitle}
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+            <div
               className="guarantees-wrapper"
               style={{ maxWidth: '75%', margin: '0 auto', width: '100%' }}
             >
@@ -96,12 +95,10 @@ const Plumbing = () => {
                 className="guarantees-box"
                 style={{
                   display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem',
-                  backgroundColor: 'rgba(41,62,91,0.9)', border: '1px solid rgba(255,255,255,0.07)', borderBottom: 'none',
+                  backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderBottom: 'none',
                   padding: '2rem 2rem', color: 'white', boxShadow: '0 20px 40px -12px rgba(0,0,0,0.8)',
-                  position: 'relative', overflow: 'hidden', backdropFilter: 'blur(8px)',
                 }}
               >
-                <div style={{ position: 'absolute', bottom: '-30px', right: '-30px', width: '160px', height: '160px', background: 'radial-gradient(circle, var(--color-plumbing) 0%, transparent 70%)', opacity: 0.12, filter: 'blur(20px)', pointerEvents: 'none' }} />
                 {plumbing.guarantees.map((item) => (
                   <div key={item.id} className="guarantee-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem', flex: '1 1 160px', position: 'relative', zIndex: 1 }}>
                     <div className="guarantee-icon" style={{ color: 'var(--color-plumbing)', backgroundColor: 'rgba(59,130,246,0.1)', padding: '0.9rem', borderRadius: '4px' }}>
@@ -119,10 +116,10 @@ const Plumbing = () => {
                 className="emergency-strip"
                 style={{
                   display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap',
-                  backgroundColor: 'rgba(27,45,74,0.95)',
+                  backgroundColor: 'var(--color-bg)',
                   borderLeft: '1px solid rgba(255,255,255,0.07)', borderRight: '1px solid rgba(255,255,255,0.07)',
                   borderTop: '2px solid var(--color-plumbing)', borderBottom: '2px solid var(--color-plumbing)',
-                  padding: '0.85rem 2rem', backdropFilter: 'blur(8px)',
+                  padding: '0.85rem 2rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -133,56 +130,32 @@ const Plumbing = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Command Center */}
         <div className="plumb-cmd-bar" style={{
-          background: 'linear-gradient(to right, #172740, #203652, #172740)',
+          background: 'var(--color-bg)',
           borderTop: '2px solid var(--color-plumbing)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,
         }}>
           <style>{`
-            .access-link {
-              display: flex; align-items: center; gap: 0.85rem;
-              color: white; text-decoration: none;
-              font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
-              transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-              padding: 0.7rem 1.5rem;
-              background-color: rgba(255,255,255,0.05);
-              border: 1px solid rgba(255,255,255,0.1);
-            }
-            .access-link:hover {
-              background-color: var(--color-plumbing);
-              color: var(--color-bg);
-              border-color: var(--color-plumbing);
-              transform: translateY(-3px);
-              box-shadow: 0 8px 20px -8px var(--color-plumbing);
-            }
-            .access-link .link-icon { color: var(--color-plumbing); transition: all 0.3s ease; }
-            .access-link:hover .link-icon { color: var(--color-bg); }
-
-            .plumb-cmd-bar .service-quote {
-              min-width: 0;
-              max-width: 100%;
-              margin: 0;
-            }
+            body:has(.plumb-cmd-bar) header .nav-link { color: #fff; }
+            .plumb-cmd-bar .access-link,
             .plumb-cmd-bar .service-quote-trigger {
-              min-height: 3rem;
-              padding: 0.7rem 1.15rem;
-              background: #2b4768;
-              border: 1px solid #78acf0;
-              color: var(--color-text);
+              display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+              box-sizing: border-box; min-height: 3.5rem; min-width: 11rem;
+              padding: 0.55rem 1rem; color: white; text-decoration: none;
+              font: inherit; font-weight: 800; text-align: left;
+              background-color: var(--color-surface);
+              border: 1px solid var(--color-border);
+              transition: background-color 0.2s ease, border-color 0.2s ease;
             }
-            .plumb-cmd-bar .service-quote-trigger:hover { background: #35547a; }
-            .plumb-cmd-bar .service-quote-form,
-            .plumb-cmd-bar .service-quote-notice {
-              width: min(32rem, calc(100vw - 3rem));
-              max-width: 100%;
-            }
-            .plumb-cmd-bar .service-quote-form input,
-            .plumb-cmd-bar .service-quote-form textarea { background-color: #233853; }
+            .plumb-cmd-bar .access-link .link-icon { color: var(--color-plumbing); }
+            .plumb-cmd-bar .service-quote-trigger { background-color: #263e5b; border-color: var(--color-plumbing); }
+            .plumb-cmd-bar .access-link:hover,
+            .plumb-cmd-bar .service-quote-trigger:hover { background-color: #30476a; border-color: #fff; }
 
             @keyframes pulse-glow {
               0% { opacity: 0.4; transform: scale(1); }
@@ -192,7 +165,6 @@ const Plumbing = () => {
 
             @media (max-width: 900px) {
               .hero-cmd-buttons { gap: 0.5rem !important; }
-              .access-link { padding: 0.6rem 1rem !important; font-size: 0.9rem !important; }
             }
 
             @media (max-width: 768px) {
@@ -217,12 +189,9 @@ const Plumbing = () => {
               .emergency-strip span svg { width: 16px !important; height: 16px !important; }
               .hero-cmd-label { display: none !important; }
               .plumb-cmd-bar { padding: 0.8rem 0 !important; }
-              .hero-cmd-buttons { justify-content: center !important; gap: 0.5rem !important; }
-              .access-link {
-                padding: 0.75rem 1rem !important; font-size: var(--font-size-sm) !important;
-                gap: 0.4rem !important; flex: 1 1 auto !important; min-width: 140px !important;
-              }
-              .access-link span:last-child { display: none !important; }
+              .plumb-cmd-bar .hero-cmd-buttons { width: 100%; justify-content: center; }
+              .plumb-cmd-bar .access-link,
+              .plumb-cmd-bar .service-quote-trigger { flex: 1 1 11rem; }
             }
 
             @media (max-width: 640px) {
@@ -277,17 +246,17 @@ const Plumbing = () => {
               </div>
             </div>
 
-            <div className="hero-cmd-buttons" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
+            <div className="hero-cmd-buttons" style={{ display: 'flex', alignItems: 'stretch', gap: '0.75rem', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
               {phoneLinks.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} className="access-link">
                   <PhoneCall size={17} className="link-icon" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Call")}{' '}{p.name}</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
+                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
                   </div>
                 </a>
               ))}
-              <ServiceQuoteForm service="Plumbing" label={t("Send Us a Quote")} />
+              <ServiceQuoteButton />
             </div>
           </div>
         </div>
@@ -339,7 +308,7 @@ const Plumbing = () => {
 
       <section className="section plumbing-section" style={{
         padding: '6rem 0',
-        backgroundImage: 'linear-gradient(rgba(24, 38, 64, 0.76), rgba(24, 38, 64, 0.86)), url(/images/plumbing-sydney-bg.jpg)',
+        backgroundImage: 'linear-gradient(rgba(12, 17, 26, 0.68), rgba(12, 17, 26, 0.78)), url(/images/plumbing-sydney-bg.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}>
@@ -357,7 +326,7 @@ const Plumbing = () => {
                 whileHover={{ scale: 1.03 }}
                 style={{
                   display: 'flex', gap: '1.25rem', alignItems: 'center', padding: '1.75rem',
-                  backgroundColor: 'rgba(41, 62, 91, 0.6)', border: '1px solid rgba(255,255,255,0.05)',
+                  backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)',
                   borderRadius: '12px',
                 }}
               >
@@ -523,6 +492,7 @@ const Plumbing = () => {
           </motion.div>
         </div>
       </section>
+      <ServiceQuoteForm service="Plumbing" />
     </motion.div>
     </>
   );
