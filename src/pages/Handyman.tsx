@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, ClipboardCheck, Drill, Home, Mail, MapPin, Menu,
 import { HANDYMAN_LINKS, handymanImage } from '../handymanContent';
 import type { HandymanContent } from '../handymanContent';
 import { Icon } from '../icons';
-import { sendQuoteRequest } from '../services/quotes';
+import { hasQuoteContact, sendQuoteRequest } from '../services/quotes';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,7 +33,7 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
     return () => window.removeEventListener('scroll', updateHeader);
   }, []);
   const [activeService, setActiveService] = useState<string | null>(null);
-  const [phoneMissing, setPhoneMissing] = useState(false);
+  const [contactMissing, setContactMissing] = useState(false);
   const [quoteStatus, setQuoteStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const quoteInFlight = useRef(false);
   const quoteConfirmation = useRef<HTMLHeadingElement>(null);
@@ -72,12 +72,13 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
     if (!quoteEndpoint || quoteInFlight.current) return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
-    if (!String(values.phone).trim()) {
-      setPhoneMissing(true);
+    if (!hasQuoteContact(values.phone, values.email)) {
+      setContactMissing(true);
       setQuoteStatus('idle');
+      form.querySelector<HTMLInputElement>('[name="phone"]')?.focus();
       return;
     }
-    setPhoneMissing(false);
+    setContactMissing(false);
     quoteInFlight.current = true;
     setQuoteStatus('sending');
     try {
@@ -131,6 +132,7 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
 
       <main id="top">
         <section className="hm-hero" aria-labelledby="hm-title">
+          <img className="hm-hero-image" src={handymanImage(content.heroImage)} alt="" fetchPriority="high" />
           <div className="container hm-hero-layout">
             <motion.div className="hm-hero-copy" initial={animate ? { opacity: 0, y: 24 } : false}
               animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }}>
@@ -145,10 +147,6 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
                 <a className="hm-button" href="#contact">{content.quoteLabel}<ArrowRight size={18} /></a>
                 <a className="hm-button hm-secondary" href={callLink}><Phone size={18} /> {' '}{t("Call")}{' '}{content.phone}</a>
               </div>
-            </motion.div>
-            <motion.div className="hm-hero-photo" initial={animate ? { opacity: 0, y: 18 } : false}
-              animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.12, ease }}>
-              <img className="hm-hero-image" src={handymanImage(content.heroImage)} alt="" fetchPriority="high" />
             </motion.div>
           </div>
         </section>
@@ -212,7 +210,9 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
           ) : <div className="hm-section container hm-contact">
             <motion.div {...reveal}>
               <h2>{content.contactHeading}</h2>
-              <p>{content.contactSubtitle}</p>
+              <p>{content.contactSubtitle === t("Tell us what needs fixing and where you’re based. We’ll call you to discuss the job.")
+                ? t("Tell us what needs fixing and where you’re based. We’ll get in touch to discuss the job.")
+                : content.contactSubtitle}</p>
               {content.teamNote && <p className="hm-team-note">{content.teamNote}</p>}
               <div className="hm-contact-links">
                 <a href={callLink}><Phone size={18} />{content.phone}</a>
@@ -221,10 +221,10 @@ export function HandymanPage({ content, abn, quoteEndpoint, localPreview = false
             </motion.div>
             {quoteEndpoint ? <motion.form className="hm-form" onSubmit={requestQuote} aria-busy={quoteStatus === 'sending'} {...reveal}>
               <label>{t("Name")}<input name="name" maxLength={100} autoComplete="name" placeholder={t("Your name")} /></label>
-              <label>{t("Phone number")}<input name="phone" maxLength={32} autoComplete="tel" type="tel" placeholder={t("e.g. 0400 123 456")} required /></label>
+              <label>{t("Phone number")}<input name="phone" maxLength={32} autoComplete="tel" type="tel" placeholder={t("e.g. 0400 123 456")} aria-describedby="hm-contact-rule" /></label>
               <label>{t("Suburb")}<input name="suburb" maxLength={100} autoComplete="address-level2" placeholder={t("Your suburb")} required /></label>
-              <label>{t("Email")}<input name="email" maxLength={254} autoComplete="email" type="email" placeholder="you@example.com" /></label>
-              {phoneMissing && <p className="hm-wide" role="alert">{t("Please enter your phone number.")}</p>}
+              <label>{t("Email")}<input name="email" maxLength={254} autoComplete="email" type="email" placeholder="you@example.com" aria-describedby="hm-contact-rule" /></label>
+              <p id="hm-contact-rule" className="hm-wide hm-contact-rule" role={contactMissing ? 'alert' : undefined}>{t("Enter a phone number or email address.")}</p>
               <label className="hm-wide">{t("What needs doing?")}<textarea name="details" maxLength={2000} rows={4} required /></label>
               <button type="submit" className="hm-button hm-wide" disabled={quoteStatus === 'sending'}>
                 {quoteStatus === 'sending' ? t("Submitting…") : t("Submit quote request")}<ArrowRight size={18} />

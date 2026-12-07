@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowDown, ClipboardList } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowDown, ArrowRight, ClipboardList, Mail, PhoneCall } from 'lucide-react';
 import { translate as t } from '../i18n';
-import { quoteDelivery, sendQuoteRequest } from '../services/quotes';
+import { hasQuoteContact, quoteDelivery, sendQuoteRequest } from '../services/quotes';
 import './ServiceQuoteForm.css';
 
 type Service = 'Building' | 'Plumbing' | 'Electrical';
@@ -28,10 +28,16 @@ export function ServiceQuoteButton() {
   );
 }
 
-export function ServiceQuoteForm({ service }: { service: Service }) {
-  const label = t("Send Us a Quote Request");
+export function ServiceQuoteForm({ service, phones, email, intro, business }: {
+  service: Service;
+  phones: string[];
+  email: string;
+  intro?: ReactNode;
+  business?: ReactNode;
+}) {
+  const label = t("Get a quote");
   const { endpoint, localPreview } = quoteDelivery();
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'contact' | 'invalid' | 'error'>('idle');
   const inFlight = useRef(false);
   const confirmation = useRef<HTMLParagraphElement>(null);
 
@@ -46,7 +52,12 @@ export function ServiceQuoteForm({ service }: { service: Service }) {
     const values = Object.fromEntries(
       Array.from(new FormData(event.currentTarget), ([key, value]) => [key, String(value).trim()]),
     );
-    if (!values.name || !values.phone || !values.suburb || !values.details) {
+    if (!hasQuoteContact(values.phone, values.email)) {
+      setStatus('contact');
+      event.currentTarget.querySelector<HTMLInputElement>('[name="phone"]')?.focus();
+      return;
+    }
+    if (!values.name || !values.suburb || !values.details) {
       setStatus('invalid');
       return;
     }
@@ -65,25 +76,38 @@ export function ServiceQuoteForm({ service }: { service: Service }) {
 
   return (
     <section id={quoteSectionId} className="service-quote" data-service={service} aria-labelledby="service-quote-heading">
-      <h2 id="service-quote-heading" tabIndex={-1}>{label}</h2>
-      {status === 'sent' ? (
+      <div className="container service-quote-layout">
+        <div className="service-quote-contact">
+          <h2 id="service-quote-heading" tabIndex={-1}>{label}</h2>
+          <p>{intro ?? t("Tell us what you need and where the job is. We’ll get in touch to discuss it.")}</p>
+          <div className="service-quote-links">
+            {Array.from(new Set(phones.filter(Boolean))).map(phone => (
+              <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`}><PhoneCall size={19} aria-hidden="true" />{phone.replace(/\s/g, '').replace(/^\+61(\d)(\d{4})(\d{4})$/, '0$1 $2 $3')}</a>
+            ))}
+            {email && <a href={`mailto:${email}${service === 'Electrical' ? '?subject=Electrical%20enquiry' : ''}`}><Mail size={19} aria-hidden="true" />{email}</a>}
+          </div>
+          {business && <p className="service-quote-business">{business}</p>}
+        </div>
+        {status === 'sent' ? (
         <p className="service-quote-notice" ref={confirmation} tabIndex={-1}>
           {t(localPreview ? "Test request saved locally." : "Thanks, we’ve received your quote request.")}
         </p>
       ) : endpoint ? (
         <form className="service-quote-form" onSubmit={submit} aria-label={label} aria-busy={status === 'sending'}>
-          <label>{t("Name")}<input name="name" autoComplete="name" maxLength={100} required /></label>
-          <label>{t("Phone number")}<input name="phone" type="tel" autoComplete="tel" maxLength={32} required /></label>
-          <label>{t("Suburb")}<input name="suburb" autoComplete="address-level2" maxLength={100} required /></label>
-          <label>{t("Email (optional)")}<input name="email" type="email" autoComplete="email" maxLength={254} /></label>
+          <label>{t("Name")}<input name="name" autoComplete="name" maxLength={100} placeholder={t("Your name")} required /></label>
+          <label>{t("Phone number")}<input name="phone" type="tel" autoComplete="tel" maxLength={32} placeholder={t("e.g. 0400 123 456")} aria-describedby="service-quote-contact-rule" /></label>
+          <label>{t("Suburb")}<input name="suburb" autoComplete="address-level2" maxLength={100} placeholder={t("Your suburb")} required /></label>
+          <label>{t("Email")}<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" aria-describedby="service-quote-contact-rule" /></label>
+          <p id="service-quote-contact-rule" className="service-quote-wide service-quote-rule" role={status === 'contact' ? 'alert' : undefined}>{t("Enter a phone number or email address.")}</p>
           <label className="service-quote-wide">{t("What needs doing?")}<textarea name="details" maxLength={2000} rows={4} required /></label>
           {status === 'invalid' && <p className="service-quote-wide" role="alert">{t("Please fill in all required fields.")}</p>}
           {status === 'error' && <p className="service-quote-wide" role="alert">{t("Your request could not be submitted. Please try again or use Email Us.")}</p>}
           <button className="service-quote-submit service-quote-wide" type="submit" disabled={status === 'sending'}>
-            {t(status === 'sending' ? "Submitting…" : "Submit quote request")}
+            {t(status === 'sending' ? "Submitting…" : "Submit quote request")} <ArrowRight size={19} aria-hidden="true" />
           </button>
         </form>
-      ) : <p className="service-quote-notice">{t("Online quotes are unavailable. Please call or use Email Us.")}</p>}
+        ) : <p className="service-quote-notice">{t("Online quotes are unavailable. Please call or use Email Us.")}</p>}
+      </div>
     </section>
   );
 }

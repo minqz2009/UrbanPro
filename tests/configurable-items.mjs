@@ -113,16 +113,16 @@ assert(plumbingTsx.match(/content\.plumbing\.phone1\s*&&/) || plumbingTsx.match(
 assert(plumbingTsx.match(/content\.plumbing\.phone2\s*&&/) || plumbingTsx.match(/phone2\s*&&\s*\{/), 'Plumbing guards phone2');
 assert(electricalTsx.match(/content\.electrical\.phone1\s*&&/) || electricalTsx.match(/phone1\s*&&\s*\{/), 'Electrical guards phone1');
 assert(electricalTsx.match(/content\.electrical\.phone2\s*&&/) || electricalTsx.match(/phone2\s*&&\s*\{/), 'Electrical guards phone2');
-assert(buildingTsx.includes('content.building.phone1 &&'), 'Building guards phone1');
-assert(buildingTsx.includes('content.building.phone2 &&'), 'Building guards phone2');
+const serviceQuoteForm = readFileSync(join(root, 'src/components/ServiceQuoteForm.tsx'), 'utf-8');
+assert(buildingTsx.includes('phones={[content.building.phone1, content.building.phone2]}')
+  && serviceQuoteForm.includes('phones.filter(Boolean)'), 'Building uses the shared quote panel and omits empty phone links');
 assert(appTsx.includes('content.settings.phone1 && ('), 'Footer guards phone1');
 assert(appTsx.includes('content.settings.phone2 && ('), 'Footer guards phone2');
 
 console.log('\n=== 8. Building page contact section ===');
 assert(buildingTsx.includes('content.building.contactHeading'), 'Building uses contactHeading from content');
 assert(buildingTsx.includes('content.building.contactSubtitle'), 'Building uses contactSubtitle from content');
-assert(buildingTsx.includes('Call '), 'Building has Call button text');
-assert(buildingTsx.includes('PhoneCall'), 'Building imports PhoneCall icon');
+assert(serviceQuoteForm.includes('PhoneCall') && serviceQuoteForm.includes('href={`tel:'), 'Building has clickable phone contacts through the quote panel');
 // Same-style: ABN + Licence row exists like other pages
 assert(buildingTsx.includes('ABN:'), 'Building shows ABN');
 assert(!buildingTsx.includes('Contractor Licence NO:'), 'Building omits the plumbing licence');

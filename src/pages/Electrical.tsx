@@ -1,8 +1,9 @@
+import type { CSSProperties } from 'react';
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
+import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
 import { Icon } from '../icons';
 
@@ -46,12 +47,22 @@ const Electrical = () => {
     </Helmet>
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+      style={{
+        '--color-bg': '#fff7e2',
+        '--color-surface': '#fffdf7',
+        '--color-border': '#d4b773',
+        '--color-text': '#2a220e',
+        '--color-text-muted': '#594b2f',
+        '--color-electrical': '#efb432',
+        '--elec-ink': '#785004',
+        backgroundColor: 'var(--color-bg)',
+        color: 'var(--color-text)',
+      } as CSSProperties}
     >
       <section className="hero-section" style={{
         position: 'relative', minHeight: '100svh',
         display: 'flex', flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), url(/images/electrical-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(21, 17, 10, 0.43), rgba(21, 17, 10, 0.67)), url(/images/electrical-hero.jpg)',
         backgroundSize: 'cover', backgroundPosition: 'center'
       }}>
 
@@ -74,19 +85,17 @@ const Electrical = () => {
                 className="guarantees-box"
                 style={{
                   display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem',
-                  backgroundColor: 'rgba(30,41,59,0.9)', border: '1px solid rgba(255,255,255,0.07)', borderBottom: 'none',
-                  padding: '2rem', color: 'white', boxShadow: '0 20px 40px -12px rgba(0,0,0,0.8)',
-                  position: 'relative', overflow: 'hidden', backdropFilter: 'blur(8px)',
+                  backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderBottom: 'none',
+                  padding: '2rem', color: 'var(--color-text)',
                 }}
               >
-                <div style={{ position: 'absolute', bottom: '-30px', right: '-30px', width: '160px', height: '160px', background: 'radial-gradient(circle, var(--color-electrical) 0%, transparent 70%)', opacity: 0.1, filter: 'blur(20px)', pointerEvents: 'none' }} />
                 {electrical.guarantees.map((item) => (
                   <div key={item.id} className="guarantee-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem', flex: '1 1 160px', position: 'relative', zIndex: 1 }}>
-                    <div className="guarantee-icon" style={{ color: 'var(--color-electrical)', backgroundColor: 'rgba(234,179,8,0.08)', padding: '0.9rem', borderRadius: '4px' }}>
+                    <div className="guarantee-icon" style={{ color: 'var(--elec-ink)', backgroundColor: '#ffebba', padding: '0.9rem', borderRadius: '4px' }}>
                       <Icon name={item.icon} size={28} />
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <span className="guarantee-text" style={{ fontWeight: 800, fontSize: 'var(--font-size-body)', display: 'block', marginBottom: '0.2rem', letterSpacing: '0.02em', color: 'white', lineHeight: 1.2 }}>{item.title}</span>
+                      <span className="guarantee-text" style={{ fontWeight: 800, fontSize: 'var(--font-size-body)', display: 'block', marginBottom: '0.2rem', letterSpacing: '0.02em', color: 'var(--color-text)', lineHeight: 1.2 }}>{item.title}</span>
                       {item.subtitle && <span style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block' }}>{item.subtitle}</span>}
                     </div>
                   </div>
@@ -97,16 +106,16 @@ const Electrical = () => {
                 className="emergency-strip"
                 style={{
                   display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap',
-                  backgroundColor: 'rgba(15,25,48,0.95)',
+                  backgroundColor: '#f5cd72',
                   borderLeft: '1px solid rgba(255,255,255,0.07)', borderRight: '1px solid rgba(255,255,255,0.07)',
                   borderTop: '2px solid var(--color-electrical)', borderBottom: '2px solid var(--color-electrical)',
-                  padding: '0.85rem 2rem', backdropFilter: 'blur(8px)',
+                  padding: '0.85rem 2rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                  <span style={{ color: 'var(--color-electrical)', display: 'flex' }}><AlertTriangle size={18} /></span>
+                  <span style={{ color: 'var(--elec-ink)', display: 'flex' }}><AlertTriangle size={18} /></span>
                   <div>
-                    <span style={{ fontWeight: 800, fontSize: '0.82rem', color: 'white', display: 'block', letterSpacing: '0.04em' }}>{t("EMERGENCY 24/7")}</span>
+                    <span style={{ fontWeight: 800, fontSize: '0.82rem', color: 'var(--color-text)', display: 'block', letterSpacing: '0.04em' }}>{t("EMERGENCY 24/7")}</span>
                     <span style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-muted)', letterSpacing: '0.1em' }}>{t("Quick response for blackouts")}</span>
                   </div>
                 </div>
@@ -116,29 +125,35 @@ const Electrical = () => {
         </div>
 
         <div className="elec-cmd-bar" style={{
-          background: 'linear-gradient(to right, rgba(2,6,23,0.95), rgba(8,13,26,0.95), rgba(2,6,23,0.95))',
+          background: '#f0bd4f',
           borderTop: '2px solid var(--color-electrical)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,
         }}>
           <style>{`
+            body:has(.elec-cmd-bar) header .nav-link { color: #fff; }
+            .elec-cmd-bar .service-quote-trigger {
+              background: #342609; color: white; border: 1px solid #342609;
+              min-height: 3.5rem; padding: 0.7rem 1.4rem;
+            }
+            .elec-cmd-bar .service-quote-trigger:hover { background: #4b3510; }
             .access-link-elec {
               display: flex; align-items: center; gap: 0.85rem;
-              color: white; text-decoration: none;
+              color: var(--color-text); text-decoration: none;
               font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
               transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
               padding: 0.7rem 1.5rem;
-              background-color: rgba(255,255,255,0.05);
-              border: 1px solid rgba(255,255,255,0.1);
+              background-color: #ffe5a2;
+              border: 1px solid #a57a2c;
             }
             .access-link-elec:hover {
-              background-color: var(--color-electrical);
-              color: var(--color-bg);
-              border-color: var(--color-electrical);
+              background-color: #fff4d1;
+              color: var(--color-text);
+              border-color: var(--elec-ink);
               transform: translateY(-3px);
               box-shadow: 0 8px 20px -8px var(--color-electrical);
             }
-            .access-link-elec .link-icon-elec { color: var(--color-electrical); transition: all 0.3s ease; }
-            .access-link-elec:hover .link-icon-elec { color: var(--color-bg); }
+            .access-link-elec .link-icon-elec { color: var(--elec-ink); transition: all 0.3s ease; }
+
 
             @keyframes pulse-glow-elec {
               0% { opacity: 0.4; transform: scale(1); }
@@ -222,10 +237,10 @@ const Electrical = () => {
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.15rem' }}>
-                  <span style={{ backgroundColor: 'var(--color-electrical)', color: 'var(--color-bg)', padding: '0.15rem 0.5rem', fontSize: '0.6rem', fontWeight: 900, borderRadius: '2px' }}>{electrical.commandCenter.liveLabel}</span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'white' }}>{electrical.commandCenter.title}</span>
+                  <span style={{ backgroundColor: '#342609', color: '#fff2ce', padding: '0.15rem 0.5rem', fontSize: '0.6rem', fontWeight: 900, borderRadius: '2px' }}>{electrical.commandCenter.liveLabel}</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--color-text)' }}>{electrical.commandCenter.title}</span>
                 </div>
-                <span style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-electrical)', letterSpacing: '0.15em' }}>
+                <span style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--elec-ink)', letterSpacing: '0.15em' }}>
                   {electrical.commandCenter.subtitle}
                 </span>
               </div>
@@ -237,19 +252,11 @@ const Electrical = () => {
                   <PhoneCall size={17} className="link-icon-elec" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Call")}{' '}{p.name}</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
+                    <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem', fontWeight: 500 }}>{formatPhone(p.tel)}</span>
                   </div>
                 </a>
               ))}
-              {electrical.email && (
-                <a href={`mailto:${electrical.email}?subject=Electrical%20enquiry`} className="access-link-elec">
-                  <Mail size={17} className="link-icon-elec" />
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>{t("Email Us")}</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{t("Instant Response")}</span>
-                  </div>
-                </a>
-              )}
+              <ServiceQuoteButton />
             </div>
           </div>
         </div>
@@ -285,7 +292,7 @@ const Electrical = () => {
                   transition: 'background-color 0.3s ease, border-color 0.3s ease'
                 }}
               >
-                <div style={{ color: 'var(--color-electrical)', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-bg)', padding: '1rem' }}>
+                <div style={{ color: 'var(--elec-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ffebba', padding: '1rem' }}>
                   <Icon name={service.icon} size={24} />
                 </div>
                 <h4 style={{ margin: 0, fontSize: 'calc(var(--font-size-h4) * 0.81)', fontWeight: 800, color: 'var(--color-text)', textTransform: 'none' }}>
@@ -299,7 +306,7 @@ const Electrical = () => {
 
       <section className="section elec-section" style={{
         padding: '6rem 0',
-        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(/images/electrical-why-bg.jpg)',
+        backgroundImage: 'linear-gradient(rgba(30, 23, 10, 0.54), rgba(30, 23, 10, 0.66)), url(/images/electrical-why-bg.jpg)',
         backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '800px' }}>
@@ -316,7 +323,7 @@ const Electrical = () => {
                 whileHover={{ scale: 1.03 }}
                 style={{
                   display: 'flex', gap: '1.25rem', alignItems: 'center', padding: '1.75rem',
-                  backgroundColor: 'rgba(30, 41, 59, 0.5)', border: '1px solid rgba(255,255,255,0.05)',
+                  backgroundColor: '#392b16', border: '1px solid #6f5122',
                   borderRadius: '12px',
                 }}
               >
@@ -350,7 +357,7 @@ const Electrical = () => {
             const rating = typeof electrical.overallRating === 'number' && electrical.overallRating > 0 ? electrical.overallRating : avg;
             const rounded = Math.round(rating);
             return (<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', marginBottom: '1rem' }}>
-            <span style={{ fontSize: '3.5rem', fontWeight: 900, color: 'white', lineHeight: 1 }}>
+            <span style={{ fontSize: '3.5rem', fontWeight: 900, color: 'var(--color-text)', lineHeight: 1 }}>
               {rating > 0 ? rating.toFixed(1) : '—'}
             </span>
             <div>
@@ -408,36 +415,11 @@ const Electrical = () => {
       </section>
       )}
 
-      {/* Full-width Contact CTA */}
-      <section className="elec-section" style={{ padding: '6rem 0', backgroundColor: 'var(--color-bg)', textAlign: 'center' }}>
-        <div className="container">
-          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <h2 style={{ fontSize: 'var(--font-size-h1)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>{t("Need an Electrician?")}</h2>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-body)', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-              {t("Call us now for fast, upfront service — or send us an email anytime.")}
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
-              {phoneLinks.map((p) => (
-                <a key={p.tel} href={`tel:${p.tel}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-electrical)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
-                </a>
-              ))}
-              {electrical.email && (
-                <a href={`mailto:${electrical.email}?subject=Electrical%20enquiry`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                  <Mail size={22} /> {' '}{t("Email Us")}
-                </a>
-              )}
-              <ServiceQuoteButton />
-            </div>
-            <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
-              <span>ABN: {settings.abn}</span>
-              <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              {electrical.email && <span>{electrical.email}</span>}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      <ServiceQuoteForm service="Electrical" />
+      <ServiceQuoteForm service="Electrical"
+        phones={phoneLinks.map(phone => phone.tel)}
+        email={electrical.email}
+        business={<>ABN: {settings.abn}</>}
+      />
     </motion.div>
     </>
   );

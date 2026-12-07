@@ -2,7 +2,7 @@ import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform, AnimatePresence, useSpring } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2, Layout, PhoneCall, Mail } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Layout } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
 import type { BuildingProject } from '../hooks/useContent';
 import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
@@ -436,6 +436,7 @@ const Building = () => {
             <p style={{ fontSize: 'var(--font-size-body)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.6 }}>
               {content.building.heroSubtitle}
             </p>
+            <div style={{ marginTop: '1.5rem' }}><ServiceQuoteButton /></div>
           </motion.div>
         </div>
       </section>
@@ -523,55 +524,14 @@ const Building = () => {
           <div style={{ position: 'absolute', top: 0, bottom: 0, right: 0, width: '10vw', background: 'linear-gradient(to left, rgba(15, 23, 42, 1), transparent)', pointerEvents: 'none', zIndex: 1 }} />
         </div>
 
-        {/* Contact CTA — same shape as Plumbing/Electrical */}
-        <div style={{
-          padding: '6rem 0', textAlign: 'center', position: 'relative',
-          backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.85), rgba(10, 18, 35, 0.92)), url(/images/building-cta-bg.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}>
-          <div className="container">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>
-                {content.building.contactHeading}
-              </h2>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-                {content.building.contactSubtitle}
-              </p>
-              <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
-                {content.building.phone1 && (
-                  <a href={`tel:${content.building.phone1}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'white', color: '#0f172a', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.building.phone1Name}
-                  </a>
-                )}
-                {content.building.phone2 && (
-                  <a href={`tel:${content.building.phone2}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'white', color: '#0f172a', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    <PhoneCall size={22} /> {' '}{t("Call")}{' '}{content.building.phone2Name}
-                  </a>
-                )}
-                {content.settings.email && (
-                  <a href={`mailto:${content.settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                    <Mail size={22} /> {' '}{t("Email Us")}
-                  </a>
-                )}
-                <ServiceQuoteButton />
-              </div>
-              <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
-                <span>ABN: {content.settings.abn}</span>
-                <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-                {content.settings.email && <span>{content.settings.email}</span>}
-              </div>
-            </motion.div>
-          </div>
-        </div>
       </section>
 
-      <ServiceQuoteForm service="Building" />
+      <ServiceQuoteForm service="Building"
+        phones={[content.building.phone1, content.building.phone2]}
+        email={content.settings.email}
+        intro={<><strong>{content.building.contactHeading}</strong>{' '}{content.building.contactSubtitle}</>}
+        business={<>ABN: {content.settings.abn}</>}
+      />
 
       {/* Project Detail Modal */}
       <AnimatePresence>
