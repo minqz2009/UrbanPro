@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { motion } from 'framer-motion';
@@ -52,7 +53,15 @@ const Plumbing = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      style={{ backgroundColor: 'var(--color-plumbing-bg)', color: 'var(--color-text)' }}
+      style={{
+        '--color-bg': '#182640',
+        '--color-plumbing-bg': '#1c2e4a',
+        '--color-surface': '#293e5b',
+        '--color-border': '#49607f',
+        '--color-text-muted': '#adbed6',
+        backgroundColor: 'var(--color-plumbing-bg)',
+        color: 'var(--color-text)',
+      } as CSSProperties}
     >
       {/* Hero */}
       <section className="hero-section" style={{
@@ -60,7 +69,7 @@ const Plumbing = () => {
         minHeight: '100svh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundImage: 'linear-gradient(rgba(17, 26, 46, 0.55), rgba(17, 26, 46, 0.88)), url(/images/plumbing-hero.jpg)',
+        backgroundImage: 'linear-gradient(rgba(27, 45, 74, 0.48), rgba(27, 45, 74, 0.83)), url(/images/plumbing-hero.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}>
@@ -87,7 +96,7 @@ const Plumbing = () => {
                 className="guarantees-box"
                 style={{
                   display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem',
-                  backgroundColor: 'rgba(30,41,59,0.9)', border: '1px solid rgba(255,255,255,0.07)', borderBottom: 'none',
+                  backgroundColor: 'rgba(41,62,91,0.9)', border: '1px solid rgba(255,255,255,0.07)', borderBottom: 'none',
                   padding: '2rem 2rem', color: 'white', boxShadow: '0 20px 40px -12px rgba(0,0,0,0.8)',
                   position: 'relative', overflow: 'hidden', backdropFilter: 'blur(8px)',
                 }}
@@ -110,7 +119,7 @@ const Plumbing = () => {
                 className="emergency-strip"
                 style={{
                   display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap',
-                  backgroundColor: 'rgba(15,25,48,0.95)',
+                  backgroundColor: 'rgba(27,45,74,0.95)',
                   borderLeft: '1px solid rgba(255,255,255,0.07)', borderRight: '1px solid rgba(255,255,255,0.07)',
                   borderTop: '2px solid var(--color-plumbing)', borderBottom: '2px solid var(--color-plumbing)',
                   padding: '0.85rem 2rem', backdropFilter: 'blur(8px)',
@@ -130,7 +139,7 @@ const Plumbing = () => {
 
         {/* Command Center */}
         <div className="plumb-cmd-bar" style={{
-          background: 'linear-gradient(to right, rgba(2,6,23,0.95), rgba(8,13,26,0.95), rgba(2,6,23,0.95))',
+          background: 'linear-gradient(to right, #172740, #203652, #172740)',
           borderTop: '2px solid var(--color-plumbing)',
           padding: '1.1rem 0', position: 'relative', zIndex: 2,
         }}>
@@ -153,6 +162,27 @@ const Plumbing = () => {
             }
             .access-link .link-icon { color: var(--color-plumbing); transition: all 0.3s ease; }
             .access-link:hover .link-icon { color: var(--color-bg); }
+
+            .plumb-cmd-bar .service-quote {
+              min-width: 0;
+              max-width: 100%;
+              margin: 0;
+            }
+            .plumb-cmd-bar .service-quote-trigger {
+              min-height: 3rem;
+              padding: 0.7rem 1.15rem;
+              background: #2b4768;
+              border: 1px solid #78acf0;
+              color: var(--color-text);
+            }
+            .plumb-cmd-bar .service-quote-trigger:hover { background: #35547a; }
+            .plumb-cmd-bar .service-quote-form,
+            .plumb-cmd-bar .service-quote-notice {
+              width: min(32rem, calc(100vw - 3rem));
+              max-width: 100%;
+            }
+            .plumb-cmd-bar .service-quote-form input,
+            .plumb-cmd-bar .service-quote-form textarea { background-color: #233853; }
 
             @keyframes pulse-glow {
               0% { opacity: 0.4; transform: scale(1); }
@@ -247,7 +277,7 @@ const Plumbing = () => {
               </div>
             </div>
 
-            <div className="hero-cmd-buttons" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="hero-cmd-buttons" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
               {phoneLinks.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} className="access-link">
                   <PhoneCall size={17} className="link-icon" />
@@ -257,15 +287,7 @@ const Plumbing = () => {
                   </div>
                 </a>
               ))}
-              {plumbing.email && (
-                <a href={`mailto:${plumbing.email}`} className="access-link">
-                  <Mail size={17} className="link-icon" />
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>{t("Email Us")}</span>
-                    <span style={{ opacity: 0.4, fontSize: '0.65rem', fontWeight: 500 }}>{t("Instant Response")}</span>
-                  </div>
-                </a>
-              )}
+              <ServiceQuoteForm service="Plumbing" label={t("Send Us a Quote")} />
             </div>
           </div>
         </div>
@@ -317,7 +339,7 @@ const Plumbing = () => {
 
       <section className="section plumbing-section" style={{
         padding: '6rem 0',
-        backgroundImage: 'linear-gradient(rgba(10, 18, 35, 0.8), rgba(10, 18, 35, 0.88)), url(/images/plumbing-sydney-bg.jpg)',
+        backgroundImage: 'linear-gradient(rgba(24, 38, 64, 0.76), rgba(24, 38, 64, 0.86)), url(/images/plumbing-sydney-bg.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}>
@@ -335,7 +357,7 @@ const Plumbing = () => {
                 whileHover={{ scale: 1.03 }}
                 style={{
                   display: 'flex', gap: '1.25rem', alignItems: 'center', padding: '1.75rem',
-                  backgroundColor: 'rgba(30, 41, 59, 0.5)', border: '1px solid rgba(255,255,255,0.05)',
+                  backgroundColor: 'rgba(41, 62, 91, 0.6)', border: '1px solid rgba(255,255,255,0.05)',
                   borderRadius: '12px',
                 }}
               >
@@ -491,7 +513,6 @@ const Plumbing = () => {
                 </a>
               )}
             </div>
-            <ServiceQuoteForm service="Plumbing" />
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
               <span>UrbanPro Plumbing Pty Ltd</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
