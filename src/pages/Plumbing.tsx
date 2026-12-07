@@ -3,7 +3,7 @@ import { groupOrigin, groupPage, pageLanguage, translate as t } from '../i18n';
 import { ServiceQuoteButton, ServiceQuoteForm } from '../components/ServiceQuoteForm';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { AlertTriangle, PhoneCall, Mail, Star } from 'lucide-react';
+import { AlertTriangle, PhoneCall, Star } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
 import { Icon } from '../icons';
 
@@ -462,37 +462,11 @@ const Plumbing = () => {
       </section>
       )}
 
-      {/* Full-width Contact CTA */}
-      <section className="plumbing-section" style={{ padding: '6rem 0', backgroundColor: 'var(--color-plumbing-bg)', textAlign: 'center' }}>
-        <div className="container">
-          <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1.5rem' }}>{t("Need a Plumber?")}</h2>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-              {t("Call us now for fast, upfront service — or send us an email anytime.")}
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '3rem' }}>
-              {phoneLinks.map((p) => (
-                <a key={p.tel} href={`tel:${p.tel}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'var(--color-plumbing)', color: 'var(--color-bg)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                  <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
-                </a>
-              ))}
-              {plumbing.email && (
-                <a href={`mailto:${plumbing.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
-                  <Mail size={22} /> {' '}{t("Email Us")}
-                </a>
-              )}
-            </div>
-            <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
-              <span>UrbanPro Plumbing Pty Ltd</span>
-              <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              <span>{t("Contractor Licence NO:")}{' '}{plumbing.licence}</span>
-              <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              {plumbing.email && <span>{plumbing.email}</span>}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      <ServiceQuoteForm service="Plumbing" />
+      <ServiceQuoteForm service="Plumbing"
+        phones={phoneLinks.map(phone => phone.tel)}
+        email={plumbing.email}
+        business={<>UrbanPro Plumbing Pty Ltd · {t("Contractor Licence NO:")} {plumbing.licence}</>}
+      />
     </motion.div>
     </>
   );
