@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, ClipboardList, Mail, PhoneCall } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { translate as t } from '../i18n';
+import { formatAustralianPhone } from '../services/contactPhone';
 import { hasQuoteContact, quoteDelivery, sendQuoteRequest } from '../services/quotes';
 import './ServiceQuoteForm.css';
 
@@ -8,19 +10,19 @@ type Service = 'Building' | 'Plumbing' | 'Electrical';
 
 const quoteSectionId = 'service-quote-request';
 
-export function ServiceQuoteButton() {
-  function scrollToQuote() {
-    const section = document.getElementById(quoteSectionId);
-    if (!section) return;
-    section.querySelector('h2')?.focus({ preventScroll: true });
-    section.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      block: 'start',
-    });
-  }
+export function scrollToServiceQuote() {
+  const section = document.getElementById(quoteSectionId);
+  if (!section) return;
+  section.querySelector('h2')?.focus({ preventScroll: true });
+  section.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    block: 'start',
+  });
+}
 
+export function ServiceQuoteButton() {
   return (
-    <button type="button" className="service-quote-trigger" onClick={scrollToQuote} aria-controls={quoteSectionId}>
+    <button type="button" className="service-quote-trigger" onClick={scrollToServiceQuote} aria-controls={quoteSectionId}>
       <ClipboardList size={20} aria-hidden="true" />
       {t("Send Us a Quote")}
       <ArrowDown size={18} aria-hidden="true" />
@@ -36,6 +38,7 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
   business?: ReactNode;
 }) {
   const label = t("Get a quote");
+  const location = useLocation();
   const { endpoint, localPreview } = quoteDelivery();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'contact' | 'invalid' | 'error'>('idle');
   const inFlight = useRef(false);
@@ -44,6 +47,12 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
   useEffect(() => {
     if (status === 'sent') confirmation.current?.focus();
   }, [status]);
+
+  useEffect(() => {
+    if (!location.state?.quoteRequested) return;
+    const frame = requestAnimationFrame(scrollToServiceQuote);
+    return () => cancelAnimationFrame(frame);
+  }, [location.key, location.state]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,7 +91,7 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
           <p>{intro ?? t("Tell us what you need and where the job is. We’ll get in touch to discuss it.")}</p>
           <div className="service-quote-links">
             {Array.from(new Set(phones.filter(Boolean))).map(phone => (
-              <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`}><PhoneCall size={19} aria-hidden="true" />{phone.replace(/\s/g, '').replace(/^\+61(\d)(\d{4})(\d{4})$/, '0$1 $2 $3')}</a>
+              <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`}><PhoneCall size={19} aria-hidden="true" />{formatAustralianPhone(phone)}</a>
             ))}
             {email && <a href={`mailto:${email}${service === 'Electrical' ? '?subject=Electrical%20enquiry' : ''}`}><Mail size={19} aria-hidden="true" />{email}</a>}
           </div>
