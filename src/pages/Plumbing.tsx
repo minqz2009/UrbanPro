@@ -40,7 +40,7 @@ const Plumbing = () => {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Emergency Plumbing Sydney",
-        "provider": {"@type": "LocalBusiness", "name": "UrbanPro", "telephone": settings.phone1, "image": "https://urbanproplumbing.com.au/images/plumbing-hero.jpg", "priceRange": "$$"},
+        "provider": {"@type": "LocalBusiness", "name": "UrbanPro", "telephone": settings.phone1, "email": plumbing.email, "image": "https://urbanproplumbing.com.au/images/plumbing-hero.jpg", "priceRange": "$$"},
         "areaServed": ["Sydney CBD", "Eastern Suburbs", "Inner West", "North Shore", "Northern Beaches", "Southern Sydney", "Western Sydney", "Hills District", "Canterbury-Bankstown", "Bondi", "Vaucluse", "Paddington", "Surry Hills", "Double Bay", "Mosman", "Chatswood", "Parramatta", "Hurstville", "Liverpool", "Penrith", "Randwick", "Coogee", "Maroubra", "Kensington", "Newtown", "Marrickville", "Balmain", "Glebe", "Strathfield", "Burwood", "Ashfield", "North Sydney", "Lane Cove", "St Leonards", "Hornsby", "Manly", "Dee Why", "Cronulla", "Sutherland", "Kogarah", "Blacktown", "Campbelltown", "Castle Hill", "Baulkham Hills", "Bankstown", "Campsie", "Canterbury", "Drummoyne", "Five Dock", "Concord", "Rhodes", "Wentworth Point"],
         "description": "24/7 emergency plumber Sydney — blocked drains, hot water systems, gas fitting, burst pipe repair, leak detection. No call-out fee, $250 fixed drain cleaning. Serving all Sydney suburbs.",
         "offers": {"@type": "Offer", "price": "250", "priceCurrency": "AUD", "description": "Fixed $250 drain cleaning Sydney"},
@@ -256,8 +256,8 @@ const Plumbing = () => {
                   </div>
                 </a>
               ))}
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} className="access-link">
+              {plumbing.email && (
+                <a href={`mailto:${plumbing.email}`} className="access-link">
                   <Mail size={17} className="link-icon" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Email Us")}</span>
@@ -484,18 +484,18 @@ const Plumbing = () => {
                   <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
                 </a>
               ))}
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
+              {plumbing.email && (
+                <a href={`mailto:${plumbing.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
                   <Mail size={22} /> {' '}{t("Email Us")}
                 </a>
               )}
             </div>
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
-              <span>ABN: {settings.abn}</span>
+              <span>UrbanPro Plumbing Pty Ltd</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              <span>{t("Contractor Licence NO:")}{' '}{settings.licence}</span>
+              <span>{t("Contractor Licence NO:")}{' '}{plumbing.licence}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              {settings.email && <span>{settings.email}</span>}
+              {plumbing.email && <span>{plumbing.email}</span>}
             </div>
           </motion.div>
         </div>

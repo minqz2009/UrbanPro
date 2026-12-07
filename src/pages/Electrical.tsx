@@ -37,7 +37,7 @@ const Electrical = () => {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Electrician Sydney",
-        "provider": {"@type": "LocalBusiness", "name": "UrbanPro", "telephone": settings.phone1, "image": "https://urbanproplumbing.com.au/images/electrical-hero.jpg", "priceRange": "$$"},
+        "provider": {"@type": "LocalBusiness", "name": "UrbanPro", "telephone": settings.phone1, "email": electrical.email, "image": "https://urbanproplumbing.com.au/images/electrical-hero.jpg", "priceRange": "$$"},
         "areaServed": ["Sydney CBD", "Eastern Suburbs", "Inner West", "North Shore", "Northern Beaches", "Southern Sydney", "Western Sydney", "Hills District", "Canterbury-Bankstown", "Bondi", "Vaucluse", "Paddington", "Surry Hills", "Double Bay", "Mosman", "Chatswood", "Parramatta", "Hurstville", "Liverpool", "Penrith", "Randwick", "Coogee", "Maroubra", "Kensington", "Newtown", "Marrickville", "Balmain", "Glebe", "Strathfield", "Burwood", "Ashfield", "North Sydney", "Lane Cove", "St Leonards", "Hornsby", "Manly", "Dee Why", "Cronulla", "Sutherland", "Kogarah", "Blacktown", "Campbelltown", "Castle Hill", "Baulkham Hills", "Bankstown", "Campsie", "Canterbury", "Drummoyne", "Five Dock", "Concord", "Rhodes", "Wentworth Point"],
         "description": "Licensed electrician Sydney — switchboard upgrades, rewiring, lighting design, EV charger installation, fault finding, safety inspections. 24/7 emergency service across all Sydney suburbs.",
         ...(electrical.reviews.length > 0 ? {"aggregateRating": {"@type": "AggregateRating", "ratingValue": String(electrical.overallRating || 4.9), "reviewCount": String(electrical.reviews.length)}} : {})
@@ -240,8 +240,8 @@ const Electrical = () => {
                   </div>
                 </a>
               ))}
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} className="access-link-elec">
+              {electrical.email && (
+                <a href={`mailto:${electrical.email}?subject=Electrical%20enquiry`} className="access-link-elec">
                   <Mail size={17} className="link-icon-elec" />
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{t("Email Us")}</span>
@@ -421,8 +421,8 @@ const Electrical = () => {
                   <PhoneCall size={22} /> {' '}{t("Call")}{' '}{p.name}
                 </a>
               ))}
-              {settings.email && (
-                <a href={`mailto:${settings.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
+              {electrical.email && (
+                <a href={`mailto:${electrical.email}?subject=Electrical%20enquiry`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem 2.5rem', backgroundColor: 'transparent', color: 'var(--color-text)', textDecoration: 'none', fontSize: '1.125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', border: '2px solid var(--color-text-muted)' }}>
                   <Mail size={22} /> {' '}{t("Email Us")}
                 </a>
               )}
@@ -430,9 +430,7 @@ const Electrical = () => {
             <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 2 }}>
               <span>ABN: {settings.abn}</span>
               <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              <span>{t("Contractor Licence NO:")}{' '}{settings.licence}</span>
-              <span style={{ margin: '0 1.5rem', opacity: 0.3 }}>|</span>
-              {settings.email && <span>{settings.email}</span>}
+              {electrical.email && <span>{electrical.email}</span>}
             </div>
           </motion.div>
         </div>

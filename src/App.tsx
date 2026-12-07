@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, MessageCircle, Send, Mail, Phone } from 'lucide-react';
+import type { SiteContent } from './hooks/useContent';
 import { usePublicContent } from './hooks/usePublicContent';
 
 // Pages
@@ -149,10 +150,18 @@ const Header = () => {
   );
 };
 
+const contactEmail = (content: SiteContent, path: string) => {
+  if (path === '/plumbing') return content.plumbing.email;
+  if (path === '/electrical') return content.electrical.email;
+  return content.settings.email;
+};
+
 const Footer = () => {
   const location = useLocation();
   const path = location.pathname;
   const { content } = usePublicContent();
+  const email = contactEmail(content, path);
+  const emailSubject = path === '/electrical' ? '?subject=Electrical%20enquiry' : '';
   
   let urbanColor = 'var(--color-text)';
   let proColor = 'var(--color-accent)';
@@ -180,7 +189,6 @@ const Footer = () => {
           <div style={{ marginTop: '1.5rem', color: 'var(--color-text-muted)', fontSize: '0.85rem', lineHeight: 2 }}>
             <div>UrbanPro Group Pty Ltd</div>
             <div>ABN: {content.settings.abn}</div>
-            <div>{t("Contractor Licence NO:")}{' '}{content.settings.licence}</div>
           </div>
         </div>
         <div style={{ flex: '1 1 200px' }}>
@@ -207,10 +215,10 @@ const Footer = () => {
                 <a href={`tel:${content.settings.phone2}`} style={{ color: 'inherit', textDecoration: 'none' }}>{content.settings.phone2} ({content.settings.phone2Name})</a>
               </li>
             )}
-            {content.settings.email && (
+            {email && (
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Mail size={16} style={{ flexShrink: 0, color: (path === '/plumbing' || path === '/about') ? 'var(--color-plumbing)' : 'var(--color-accent)' }} />
-                <a href={`mailto:${content.settings.email}`} style={{ color: 'inherit', textDecoration: 'none' }}>{content.settings.email}</a>
+                <a href={`mailto:${email}${emailSubject}`} style={{ color: 'inherit', textDecoration: 'none' }}>{email}</a>
               </li>
             )}
           </ul>
@@ -251,6 +259,8 @@ const FloatingContact = () => {
   const path = location.pathname;
   const { content } = usePublicContent();
 
+  const email = contactEmail(content, path);
+
   // Page-aware theming
   const getTheme = () => {
     if (path === '/building-reno') return { accent: '#ffffff', text: '#0f172a', headerBg: '#151e2d', headerText: 'white', headerSub: 'rgba(255,255,255,0.8)', btnBg: '#ffffff', btnText: '#0f172a' };
@@ -272,13 +282,15 @@ const FloatingContact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`${t('Enquiry from')} ${formData.name}`);
+    const subjectPrefix = path === '/electrical' ? 'Electrical enquiry from' : t('Enquiry from');
+    const subject = encodeURIComponent(`${subjectPrefix} ${formData.name}`);
     const body = encodeURIComponent(`${t('Name')}: ${formData.name}\n${t('Email')}: ${formData.email}\n\n${formData.message}`);
-    if (!content.settings.email) return;
-    window.open(`mailto:${content.settings.email}?subject=${subject}&body=${body}`);
+    window.open(`mailto:${email}?subject=${subject}&body=${body}`);
     setSent(true);
     resetTimer.current = setTimeout(() => { setSent(false); setIsOpen(false); setFormData({ name: '', email: '', message: '' }); }, 3000);
   };
+
+  if (!email) return null;
 
   return (
     <>

@@ -38,7 +38,10 @@ assert(content.settings.phone2 !== undefined, 'settings.phone2 exists');
 assert(content.settings.phone2Name !== undefined, 'settings.phone2Name exists');
 assert(content.settings.email !== undefined, 'settings.email exists');
 assert(content.settings.abn !== undefined, 'settings.abn exists');
-assert(content.settings.licence !== undefined, 'settings.licence exists');
+assert(content.settings.licence === undefined, 'Group settings omit the plumbing licence');
+assert(content.plumbing.licence === 'NSW: 493475C · VIC: 127696', 'Plumbing lists the NSW and VIC contractor licence numbers');
+assert(content.plumbing.email === 'service@urbanproplumbing.com.au', 'Plumbing has its own enquiry address');
+assert(content.electrical.email === 'admin@urbanprogroup.com.au', 'Electrical uses the Group address');
 
 // Character limits in admin
 assert(adminTsx.includes('phone1Name') && adminTsx.includes('maxLength={30}'), 'phone1Name has maxLength 30');
@@ -251,7 +254,9 @@ assert(appTsx.includes('content.settings.phone1'), 'App.tsx footer uses global p
 assert(appTsx.includes('content.settings.phone2'), 'App.tsx footer uses global phone2');
 assert(appTsx.includes('content.settings.phone1Name'), 'App.tsx footer uses global phone1Name');
 assert(appTsx.includes('content.settings.phone2Name'), 'App.tsx footer uses global phone2Name');
-assert(appTsx.includes('content.settings.email'), 'App.tsx footer uses global email');
+assert(appTsx.includes("if (path === '/plumbing') return content.plumbing.email"), 'Plumbing page contact uses the plumbing address');
+assert(appTsx.includes("if (path === '/electrical') return content.electrical.email"), 'Electrical page contact uses the electrical address');
+assert(appTsx.includes('return content.settings.email'), 'Other Group pages keep using the Group address');
 
 // =======================================================================
 // 10. CONTENT.JSON STRUCTURE

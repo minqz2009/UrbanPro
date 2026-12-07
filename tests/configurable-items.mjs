@@ -125,7 +125,7 @@ assert(buildingTsx.includes('Call '), 'Building has Call button text');
 assert(buildingTsx.includes('PhoneCall'), 'Building imports PhoneCall icon');
 // Same-style: ABN + Licence row exists like other pages
 assert(buildingTsx.includes('ABN:'), 'Building shows ABN');
-assert(buildingTsx.includes('Contractor Licence NO:'), 'Building shows licence');
+assert(!buildingTsx.includes('Contractor Licence NO:'), 'Building omits the plumbing licence');
 
 console.log('\n=== 9a. Review photos + drag ===');
 assert(useContentTs.includes('photo: string'), 'ReviewItem has photo field');
