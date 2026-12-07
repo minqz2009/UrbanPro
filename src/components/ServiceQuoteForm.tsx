@@ -6,7 +6,7 @@ import './ServiceQuoteForm.css';
 
 type Service = 'Building' | 'Plumbing' | 'Electrical';
 
-export function ServiceQuoteForm({ service }: { service: Service }) {
+export function ServiceQuoteForm({ service, label = t("Send Us a Quote Request") }: { service: Service; label?: string }) {
   const { endpoint, localPreview } = quoteDelivery();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'error'>('idle');
   const inFlight = useRef(false);
@@ -44,7 +44,7 @@ export function ServiceQuoteForm({ service }: { service: Service }) {
     <details className="service-quote" data-service={service}>
       <summary className="service-quote-trigger">
         <ClipboardList size={21} aria-hidden="true" />
-        {t("Send Us a Quote Request")}
+        {label}
         <ChevronDown className="service-quote-chevron" size={18} aria-hidden="true" />
       </summary>
       {status === 'sent' ? (
@@ -52,7 +52,7 @@ export function ServiceQuoteForm({ service }: { service: Service }) {
           {t(localPreview ? "Test request saved locally." : "Thanks, we’ve received your quote request.")}
         </p>
       ) : endpoint ? (
-        <form className="service-quote-form" onSubmit={submit} aria-label={t("Send Us a Quote Request")} aria-busy={status === 'sending'}>
+        <form className="service-quote-form" onSubmit={submit} aria-label={label} aria-busy={status === 'sending'}>
           <label>{t("Name")}<input name="name" autoComplete="name" maxLength={100} required /></label>
           <label>{t("Phone number")}<input name="phone" type="tel" autoComplete="tel" maxLength={32} required /></label>
           <label>{t("Suburb")}<input name="suburb" autoComplete="address-level2" maxLength={100} required /></label>
