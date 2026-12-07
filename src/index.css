@@ -272,3 +272,47 @@ p { font-size: var(--font-size-body); line-height: 1.6; color: var(--color-text-
 .floating-contact-quote { background: var(--floating-accent); border-color: var(--floating-accent); color: var(--floating-accent-text); }
 .floating-contact-services { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
 .floating-contact-services a { padding: .4rem; color: #214b72; font-weight: 600; text-decoration: underline; }
+
+.service-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.service-hero::before,
+.service-hero-photo,
+.service-hero-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.service-hero::before {
+  content: '';
+  z-index: -1;
+  background: var(--service-hero-overlay);
+}
+.service-hero-photo { z-index: -2; }
+.service-hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-hero-photo img { animation: service-hero-zoom 2.65s cubic-bezier(.16, 1, .3, 1) both; }
+  .service-hero [data-hero-step] { animation: service-hero-rise 1.25s cubic-bezier(.16, 1, .3, 1) both; }
+  .service-hero [data-hero-step="1"] { animation-delay: .12s; }
+  .service-hero [data-hero-step="2"] { animation-delay: .34s; }
+  .service-hero [data-hero-step="3"] { animation-delay: .54s; }
+  .service-hero [data-hero-step="4"] { animation-delay: .72s; }
+}
+
+@keyframes service-hero-zoom {
+  from { transform: scale(1.105); }
+  to { transform: scale(1); }
+}
+@keyframes service-hero-rise {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: none; }
+}

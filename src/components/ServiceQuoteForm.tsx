@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, ClipboardList, Mail, PhoneCall } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { translate as t } from '../i18n';
 import { formatAustralianPhone } from '../services/contactPhone';
 import { hasQuoteContact, quoteDelivery, sendQuoteRequest } from '../services/quotes';
+import { quoteReveal } from './ServiceMotion';
 import './ServiceQuoteForm.css';
 
 type Service = 'Building' | 'Plumbing' | 'Electrical';
@@ -38,6 +40,7 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
   business?: ReactNode;
 }) {
   const label = t("Get a quote");
+  const animate = !useReducedMotion();
   const location = useLocation();
   const { endpoint, localPreview } = quoteDelivery();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'contact' | 'invalid' | 'error'>('idle');
@@ -86,7 +89,7 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
   return (
     <section id={quoteSectionId} className="service-quote" data-service={service} aria-labelledby="service-quote-heading">
       <div className="container service-quote-layout">
-        <div className="service-quote-contact">
+        <motion.div className="service-quote-contact" {...quoteReveal(animate)}>
           <h2 id="service-quote-heading" tabIndex={-1}>{label}</h2>
           <p>{intro ?? t("Tell us what you need and where the job is. We’ll get in touch to discuss it.")}</p>
           <div className="service-quote-links">
@@ -96,13 +99,13 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
             {email && <a href={`mailto:${email}${service === 'Electrical' ? '?subject=Electrical%20enquiry' : ''}`}><Mail size={19} aria-hidden="true" />{email}</a>}
           </div>
           {business && <p className="service-quote-business">{business}</p>}
-        </div>
+        </motion.div>
         {status === 'sent' ? (
         <p className="service-quote-notice" ref={confirmation} tabIndex={-1}>
           {t(localPreview ? "Test request saved locally." : "Thanks, we’ve received your quote request.")}
         </p>
       ) : endpoint ? (
-        <form className="service-quote-form" onSubmit={submit} aria-label={label} aria-busy={status === 'sending'}>
+        <motion.form className="service-quote-form" onSubmit={submit} aria-label={label} aria-busy={status === 'sending'} {...quoteReveal(animate, 0.18)}>
           <label>{t("Name")}<input name="name" autoComplete="name" maxLength={100} placeholder={t("Your name")} required /></label>
           <label>{t("Phone number")}<input name="phone" type="tel" autoComplete="tel" maxLength={32} placeholder={t("e.g. 0400 123 456")} aria-describedby="service-quote-contact-rule" /></label>
           <label>{t("Suburb")}<input name="suburb" autoComplete="address-level2" maxLength={100} placeholder={t("Your suburb")} required /></label>
@@ -114,7 +117,7 @@ export function ServiceQuoteForm({ service, phones, email, intro, business }: {
           <button className="service-quote-submit service-quote-wide" type="submit" disabled={status === 'sending'}>
             {t(status === 'sending' ? "Submitting…" : "Submit quote request")} <ArrowRight size={19} aria-hidden="true" />
           </button>
-        </form>
+        </motion.form>
         ) : <p className="service-quote-notice">{t("Online quotes are unavailable. Please call or use Email Us.")}</p>}
       </div>
     </section>
