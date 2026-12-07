@@ -5,7 +5,7 @@ import type { Connect, Plugin } from 'vite';
 
 export const LOCAL_QUOTE_PATH = '/api/handyman-quote';
 
-const fields = { name: 100, email: 254, suburb: 100, phone: 32, details: 2000 } as const;
+const fields = { name: 100, email: 254, suburb: 100, phone: 32, details: 2000, service: 20, subject: 100 } as const;
 
 export function quotePreviewPlugin(): Plugin {
   let inboxDirectory: Promise<string> | undefined;
@@ -42,6 +42,7 @@ export function quotePreviewPlugin(): Plugin {
     if (Object.entries(fields).some(([key, limit]) =>
       requestFields[key].length > limit)) return reply(400);
     if (!requestFields.suburb || !requestFields.details || !requestFields.phone) return reply(400);
+    if (requestFields.service && (!['Building', 'Plumbing', 'Electrical'].includes(requestFields.service) || !requestFields.name)) return reply(400);
     if (requestFields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestFields.email)) return reply(400);
 
     try {
