@@ -1,9 +1,9 @@
 import { groupOrigin, handymanPage, pageLanguage, translate as t } from '../i18n';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Hammer, Droplets, Zap, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Hammer, Droplets, Zap, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { usePublicContent } from '../hooks/usePublicContent';
 import { HANDYMAN_PATH, handymanImage } from '../handymanContent';
 
@@ -24,10 +24,6 @@ const Home = () => {
   // Overlay darkens as you scroll, blending hero into the next section
   const overlayOpacity = useTransform(heroScroll, [0, 0.6, 1], [0, 0, 0.6]);
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeft, setShowLeft] = useState(false);
-  const [showRight, setShowRight] = useState(true);
-
   useEffect(() => {
     if (sessionStorage.getItem('scrollToServices')) {
       sessionStorage.removeItem('scrollToServices');
@@ -37,17 +33,6 @@ const Home = () => {
       }, 50);
       return () => clearTimeout(t);
     }
-  }, []);
-
-  useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const update = () => {
-      setShowLeft(el.scrollLeft > 20);
-      setShowRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 20);
-    };
-    el.addEventListener('scroll', update, { passive: true });
-    return () => el.removeEventListener('scroll', update);
   }, []);
 
   const servicesRef = useRef(null);
@@ -264,50 +249,16 @@ const Home = () => {
           </motion.div>
 
           <style>{`
-            .scroll-hint {
-              display: none;
-              position: absolute;
-              top: 50%;
-              transform: translateY(-50%);
-              z-index: 10;
-              pointer-events: none;
-              width: 3rem;
-              height: 7rem;
-              align-items: center;
-              justify-content: center;
-              opacity: 0;
-              transition: opacity 0.35s ease;
-            }
-            .scroll-hint.visible { opacity: 1; }
-            .scroll-hint-left {
-              left: 0;
-              background: linear-gradient(to right, rgba(15,23,42,0.9) 0%, transparent 100%);
-            }
-            .scroll-hint-right {
-              right: 0;
-              background: linear-gradient(to left, rgba(15,23,42,0.9) 0%, transparent 100%);
-            }
-
             @media (max-width: 768px) {
-              .scroll-hint { display: flex !important; }
-
               .services-container {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 1rem !important;
-                flex-wrap: nowrap !important;
-                overflow-x: auto !important;
-                scroll-snap-type: x mandatory !important;
-                padding: 1rem 9vw !important;
-                width: 100vw !important;
-                margin-left: -1.25rem !important;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
+                transform: none !important;
               }
-              .services-container::-webkit-scrollbar { display: none; }
-
               .service-card-wrapper {
-                flex: 0 0 82vw !important;
-                max-width: 82vw !important;
-                scroll-snap-align: center !important;
+                opacity: 1 !important;
+                transform: none !important;
               }
               .service-img-container { height: 140px !important; }
               .service-content { padding: 1rem 1.25rem 1.25rem !important; }
@@ -317,14 +268,7 @@ const Home = () => {
               .service-icon-box svg { width: 20px !important; height: 20px !important; }
             }
           `}</style>
-          <div style={{ position: 'relative' }}>
-            <div className={`scroll-hint scroll-hint-left${showLeft ? ' visible' : ''}`}>
-              <ChevronLeft size={22} color="rgba(255,255,255,0.8)" />
-            </div>
-            <div className={`scroll-hint scroll-hint-right${showRight ? ' visible' : ''}`}>
-              <ChevronRight size={22} color="rgba(255,255,255,0.8)" />
-            </div>
-          <motion.div className="services-container" ref={scrollContainerRef} style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', y: servicesCardsY }}>
+          <motion.div className="services-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', y: servicesCardsY }}>
             {services.map((service, index) => {
               const isHandyman = service.link === HANDYMAN_PATH;
               const linkStyle = { display: 'block', height: '100%', textDecoration: 'none' };
@@ -382,7 +326,6 @@ const Home = () => {
               </motion.div>;
             })}
           </motion.div>
-          </div>
         </div>
       </section>
     </motion.div>
